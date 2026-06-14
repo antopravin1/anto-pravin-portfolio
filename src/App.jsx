@@ -65,12 +65,10 @@ export default function App() {
   useEffect(() => {
     const root = document.documentElement;
     
-    // Toggle Light, Dark, Cyberpunk class selectors on Document root
-    root.classList.remove('light', 'theme-cyberpunk');
+    // Toggle Light, Dark class selectors on Document root
+    root.classList.remove('light');
     if (appearance === 'light') {
       root.classList.add('light');
-    } else if (appearance === 'cyberpunk') {
-      root.classList.add('theme-cyberpunk');
     }
 
     // Set primary gradient start & end custom properties
@@ -149,10 +147,7 @@ export default function App() {
         />
       </div>
       
-      {/* Ambient Grid overlay for Cyberpunk retro aesthetic */}
-      {appearance === 'cyberpunk' && (
-        <div className="fixed inset-0 cyberpunk-grid opacity-25 pointer-events-none z-0" />
-      )}
+
       
       <Navbar setIsSettingsOpen={setIsSettingsOpen} />
       

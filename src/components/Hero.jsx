@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Mail, ArrowRight, Download } from 'lucide-react';
 import { Github, Linkedin, Twitter, Instagram, Youtube, Leetcode, Whatsapp, Facebook } from './Icons';
 import { motion } from 'framer-motion';
+import profileImg from '../assets/profile.jpg';
 
 export default function Hero() {
   const roles = ["Full-Stack Developer", "Creative Engineer", "UI/UX Specialist", "Problem Solver"];
@@ -157,7 +158,7 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* 3D Tilt Card Mock Terminal */}
+        {/* 3D Tilt Card Profile Image */}
         <div className="lg:col-span-5 flex justify-center items-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.9, rotateY: 15 }}
@@ -170,48 +171,20 @@ export default function Hero() {
               transformStyle: 'preserve-3d',
               transition: 'transform 0.15s ease-out'
             }}
-            className="w-full max-w-md bg-bg-secondary border border-border-custom rounded-xl shadow-2xl relative overflow-hidden select-none hover:shadow-accent/10"
+            className="w-full max-w-sm aspect-square bg-bg-secondary/40 border border-border-custom/50 rounded-2xl p-3 shadow-2xl relative overflow-hidden select-none hover:shadow-accent/15 group"
           >
-            {/* Terminal Header */}
-            <div className="bg-bg-tertiary px-4 py-3 border-b border-border-custom flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-red-500/70" />
-                <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
-                <div className="w-3 h-3 rounded-full bg-green-500/70" />
-              </div>
-              <span className="text-xs font-mono text-text-secondary tracking-widest">developer.js</span>
-              <div className="w-6" /> {/* Spacer */}
-            </div>
-
-            {/* Terminal Code Body */}
-            <div className="p-6 font-mono text-xs sm:text-sm space-y-4 text-left leading-relaxed">
-              <div>
-                <span className="text-pink-500 font-semibold">const</span> <span className="text-blue-400">developer</span> = &#123;
-              </div>
-              <div className="pl-4">
-                <span className="text-text-secondary">name:</span> <span className="text-emerald-400">'Raneesh'</span>,
-              </div>
-              <div className="pl-4">
-                <span className="text-text-secondary">skills:</span> [
-                <div className="pl-4">
-                  <span className="text-yellow-400">'React'</span>, <span className="text-yellow-400">'NodeJS'</span>,
-                </div>
-                <div className="pl-4">
-                  <span className="text-yellow-400">'TailwindCSS'</span>, <span className="text-yellow-400">'MongoDB'</span>
-                </div>
-                <span className="pl-4 text-text-secondary">]</span>,
-              </div>
-              <div className="pl-4">
-                <span className="text-text-secondary">status:</span> <span className="text-emerald-400">'Creating awesome apps'</span>,
-              </div>
-              <div className="pl-4">
-                <span className="text-text-secondary">hireable:</span> <span className="text-orange-400">true</span>
-              </div>
-              <div>&#125;;</div>
-
-              <div className="border-t border-border-custom/50 pt-3 text-text-secondary text-[11px] leading-tight">
-                // Hover this terminal card to rotate it in 3D perspective
-              </div>
+            {/* Background Accent Glow */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-accent-start/10 to-accent-end/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            
+            {/* Inner frame containing image */}
+            <div className="w-full h-full rounded-xl overflow-hidden relative border border-border-custom/40">
+              <img 
+                src={profileImg} 
+                alt="Raneesh Kumar" 
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              />
+              {/* Premium dark vignette overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-bg-secondary/50 via-transparent to-transparent opacity-60 pointer-events-none" />
             </div>
           </motion.div>
         </div>

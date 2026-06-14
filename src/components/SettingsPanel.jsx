@@ -1,6 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sun, Moon, Check, RotateCcw, Zap } from 'lucide-react';
+import { X, Sun, Moon, Check, RotateCcw } from 'lucide-react';
+
+// Helper function to convert hex to RGB
+function hexToRgb(hex) {
+  const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
+  const fullHex = hex.replace(shorthandRegex, (m, r, g, b) => r + r + g + g + b + b);
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(fullHex);
+  return result ? {
+    r: parseInt(result[1], 16),
+    g: parseInt(result[2], 16),
+    b: parseInt(result[3], 16)
+  } : null;
+}
 
 export default function SettingsPanel({ 
   isOpen, 
@@ -47,13 +59,16 @@ export default function SettingsPanel({
   }, [isOpen, onClose]);
 
   const presetGradients = [
-    { name: 'Indigo Dream', start: '#6366f1', end: '#8b5cf6' },
-    { name: 'Sunset Rose', start: '#f43f5e', end: '#f97316' },
-    { name: 'Ocean Breeze', start: '#0ea5e9', end: '#10b981' },
-    { name: 'Royal Magic', start: '#8b5cf6', end: '#d946ef' },
-    { name: 'Emerald Mint', start: '#10b981', end: '#3b82f6' },
-    { name: 'Neon Auroras', start: '#00f0ff', end: '#8b5cf6' },
-    { name: 'Cyber Pink', start: '#00f0ff', end: '#ff007f' },
+    { name: 'Indigo Purple', start: '#6366f1', end: '#8b5cf6' },
+    { name: 'Volcanic Fire', start: '#f43f5e', end: '#b91c1c' },
+    { name: 'Emerald Mint', start: '#10b981', end: '#059669' },
+    { name: 'Ocean Blue', start: '#0ea5e9', end: '#2563eb' },
+    { name: 'Neon Cyberpunk', start: '#00f0ff', end: '#ff007f' },
+    { name: 'Sunlit Amber', start: '#f97316', end: '#eab308' },
+    { name: 'Lavender Fuchsia', start: '#a855f7', end: '#ec4899' },
+    { name: 'Teal Breeze', start: '#06b6d4', end: '#0891b2' },
+    { name: 'Rose Gold', start: '#e11d48', end: '#fda4af' },
+    { name: 'Steel Metallic', start: '#64748b', end: '#475569' }
   ];
 
   const handleCustomStartChange = (val) => {
@@ -73,8 +88,6 @@ export default function SettingsPanel({
   const resetToDefaults = () => {
     const defaultColor = appearance === 'light' 
       ? { start: '#db2777', end: '#f43f5e' }
-      : appearance === 'cyberpunk'
-      ? { start: '#00f0ff', end: '#ff007f' }
       : { start: '#6366f1', end: '#8b5cf6' };
     setAccentColor(defaultColor);
   };
@@ -89,7 +102,7 @@ export default function SettingsPanel({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 pointer-events-auto"
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 pointer-events-auto"
           />
 
           {/* Settings Sidebar Panel */}
@@ -97,123 +110,148 @@ export default function SettingsPanel({
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'tween', duration: 0.3 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 35 }}
             ref={panelRef}
-            className="fixed top-0 right-0 w-80 h-full bg-bg-secondary border-l border-border-custom shadow-2xl p-6 z-50 overflow-y-auto select-none pointer-events-auto"
+            className="fixed top-0 right-0 w-[350px] max-w-full h-full bg-bg-secondary/95 backdrop-blur-xl border-l border-border-custom/40 shadow-3xl p-6 z-50 overflow-y-auto select-none pointer-events-auto flex flex-col justify-between"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-border-custom mb-6">
-              <h3 className="font-display font-bold text-lg text-text-primary">Theme Settings</h3>
-              <button 
-                onClick={onClose}
-                className="p-1 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-tertiary transition-colors duration-250 cursor-pointer"
-                aria-label="Close settings"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Section 1: Appearance Mode */}
-            <div className="mb-8">
-              <h4 className="font-display font-semibold text-xs tracking-wider uppercase text-text-secondary mb-3">Appearance</h4>
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  { id: 'dark', name: 'Dark', icon: Moon },
-                  { id: 'light', name: 'Light', icon: Sun },
-                  { id: 'cyberpunk', name: 'Cyber', icon: Zap }
-                ].map((t) => {
-                  const Icon = t.icon;
-                  const isSelected = appearance === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      onClick={() => setAppearance(t.id)}
-                      className={`flex flex-col items-center justify-center p-3 rounded-xl border text-xs font-semibold cursor-pointer transition-all duration-250 ${
-                        isSelected 
-                          ? 'border-accent text-accent bg-accent-muted' 
-                          : 'border-border-custom text-text-secondary hover:text-text-primary hover:bg-bg-tertiary'
-                      }`}
-                    >
-                      <Icon className="w-5 h-5 mb-1.5" />
-                      <span>{t.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Section 2: Accent Color */}
-            <div className="mb-8">
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="font-display font-semibold text-xs tracking-wider uppercase text-text-secondary">Accent Color</h4>
+            <div>
+              {/* Header */}
+              <div className="flex items-center justify-between pb-5 border-b border-border-custom/60 mb-6">
+                <h3 className="font-display font-bold text-lg text-text-primary tracking-wide">Theme Customizer</h3>
                 <button 
-                  onClick={resetToDefaults}
-                  className="flex items-center gap-1 text-[11px] font-semibold text-accent hover:underline cursor-pointer"
+                  onClick={onClose}
+                  className="p-1.5 rounded-lg text-text-secondary hover:text-text-primary hover:bg-bg-tertiary/60 transition-colors duration-250 cursor-pointer group"
+                  aria-label="Close settings"
                 >
-                  <RotateCcw className="w-3 h-3" />
-                  <span>Reset</span>
+                  <X className="w-5 h-5 transition-transform duration-300 group-hover:rotate-90" />
                 </button>
               </div>
 
-              {/* Preset Color Swatches */}
-              <div className="grid grid-cols-4 gap-2.5 mb-5">
-                {presetGradients.map((preset, idx) => {
-                  const isSelected = accentColor.start === preset.start && accentColor.end === preset.end;
-                  return (
-                    <button
-                      key={idx}
-                      onClick={() => setAccentColor({ start: preset.start, end: preset.end })}
-                      className="relative h-9 rounded-lg overflow-hidden border border-border-custom/60 cursor-pointer shadow-sm hover:scale-105 transition-transform duration-200"
-                      title={preset.name}
-                      style={{
-                        background: `linear-gradient(135deg, ${preset.start}, ${preset.end})`
-                      }}
-                    >
-                      {isSelected && (
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/25">
-                          <Check className="w-4 h-4 text-white" />
-                        </div>
-                      )}
-                    </button>
-                  );
-                })}
+              {/* Section 1: Appearance Mode */}
+              <div className="mb-8">
+                <h4 className="font-display font-semibold text-xs tracking-wider uppercase text-text-secondary mb-3">Appearance</h4>
+                <div className="flex bg-bg-tertiary/50 border border-border-custom/40 p-1 rounded-xl relative">
+                  {[
+                    { id: 'dark', name: 'Dark Mode', icon: Moon },
+                    { id: 'light', name: 'Light Mode', icon: Sun }
+                  ].map((t) => {
+                    const Icon = t.icon;
+                    const isSelected = appearance === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        onClick={() => setAppearance(t.id)}
+                        className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors duration-300 relative z-10 ${
+                          isSelected ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                        }`}
+                      >
+                        {isSelected && (
+                          <motion.span
+                            layoutId="activeAppearanceBubble"
+                            className="absolute inset-0 bg-bg-secondary border border-border-custom/50 rounded-lg -z-10 shadow-sm"
+                            transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+                          />
+                        )}
+                        <Icon className="w-4 h-4" />
+                        <span>{t.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Custom Hex Inputs */}
-              <div className="space-y-3">
-                <div>
-                  <label className="block text-[11px] font-semibold text-text-secondary mb-1.5">Custom Start Color</label>
-                  <div className="flex gap-2">
-                    <div className="w-8 h-8 rounded-lg border border-border-custom shadow-sm" style={{ backgroundColor: startInput }} />
-                    <input 
-                      type="text" 
-                      value={startInput}
-                      onChange={(e) => handleCustomStartChange(e.target.value)}
-                      placeholder="#6366f1"
-                      className="flex-1 bg-bg-tertiary border border-border-custom rounded-lg px-3 py-1.5 text-xs text-text-primary focus:outline-none focus:border-accent font-mono"
-                    />
-                  </div>
+              {/* Section 2: Accent Color */}
+              <div className="mb-8">
+                <div className="flex items-center justify-between mb-3.5">
+                  <h4 className="font-display font-semibold text-xs tracking-wider uppercase text-text-secondary">Accent Gradient</h4>
+                  <button 
+                    onClick={resetToDefaults}
+                    className="flex items-center gap-1 text-[11px] font-semibold text-accent hover:underline cursor-pointer"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>Reset</span>
+                  </button>
                 </div>
 
-                <div>
-                  <label className="block text-[11px] font-semibold text-text-secondary mb-1.5">Custom End Color</label>
-                  <div className="flex gap-2">
-                    <div className="w-8 h-8 rounded-lg border border-border-custom shadow-sm" style={{ backgroundColor: endInput }} />
-                    <input 
-                      type="text" 
-                      value={endInput}
-                      onChange={(e) => handleCustomEndChange(e.target.value)}
-                      placeholder="#8b5cf6"
-                      className="flex-1 bg-bg-tertiary border border-border-custom rounded-lg px-3 py-1.5 text-xs text-text-primary focus:outline-none focus:border-accent font-mono"
-                    />
+                {/* Preset Color Swatches (grid layout) */}
+                <div className="grid grid-cols-5 gap-3.5 mb-6">
+                  {presetGradients.map((preset, idx) => {
+                    const isSelected = accentColor.start === preset.start && accentColor.end === preset.end;
+                    return (
+                      <button
+                        key={idx}
+                        onClick={() => setAccentColor({ start: preset.start, end: preset.end })}
+                        className={`relative h-10 w-10 rounded-full cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center ${
+                          isSelected 
+                            ? 'ring-2 ring-accent ring-offset-2 ring-offset-bg-secondary scale-105' 
+                            : 'border border-border-custom/40 hover:shadow-lg'
+                        }`}
+                        title={preset.name}
+                        style={{
+                          background: `linear-gradient(135deg, ${preset.start}, ${preset.end})`,
+                          boxShadow: isSelected 
+                            ? `0 0 12px rgba(${(hexToRgb(preset.start)?.r || 99)}, ${(hexToRgb(preset.start)?.g || 102)}, ${(hexToRgb(preset.start)?.b || 241)}, 0.4)` 
+                            : 'none'
+                        }}
+                      >
+                        {isSelected && (
+                          <Check className="w-4 h-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Custom Hex Inputs & Pickers */}
+                <div className="space-y-4">
+                  <div>
+                    <label className="block text-[11px] font-semibold text-text-secondary tracking-wider uppercase mb-2">Custom Start Color</label>
+                    <div className="relative flex items-center bg-bg-tertiary/40 border border-border-custom/50 rounded-xl p-1.5 focus-within:border-accent focus-within:ring-1 focus-within:ring-accent/30 transition-all duration-200">
+                      <div className="relative w-8 h-8 rounded-lg border border-border-custom/50 shadow-inner overflow-hidden shrink-0">
+                        <input 
+                          type="color" 
+                          value={startInput}
+                          onChange={(e) => handleCustomStartChange(e.target.value)}
+                          className="absolute inset-0 w-full h-full scale-150 cursor-pointer border-0 p-0"
+                        />
+                      </div>
+                      <input 
+                        type="text" 
+                        value={startInput}
+                        onChange={(e) => handleCustomStartChange(e.target.value)}
+                        placeholder="#6366f1"
+                        className="w-full bg-transparent border-0 py-1 px-3 text-xs text-text-primary focus:outline-none focus:ring-0 font-mono"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold text-text-secondary tracking-wider uppercase mb-2">Custom End Color</label>
+                    <div className="relative flex items-center bg-bg-tertiary/40 border border-border-custom/50 rounded-xl p-1.5 focus-within:border-accent focus-within:ring-1 focus-within:ring-accent/30 transition-all duration-200">
+                      <div className="relative w-8 h-8 rounded-lg border border-border-custom/50 shadow-inner overflow-hidden shrink-0">
+                        <input 
+                          type="color" 
+                          value={endInput}
+                          onChange={(e) => handleCustomEndChange(e.target.value)}
+                          className="absolute inset-0 w-full h-full scale-150 cursor-pointer border-0 p-0"
+                        />
+                      </div>
+                      <input 
+                        type="text" 
+                        value={endInput}
+                        onChange={(e) => handleCustomEndChange(e.target.value)}
+                        placeholder="#8b5cf6"
+                        className="w-full bg-transparent border-0 py-1 px-3 text-xs text-text-primary focus:outline-none focus:ring-0 font-mono"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Info Footer */}
-            <div className="mt-auto pt-6 border-t border-border-custom/50 text-[10px] text-text-secondary/70 text-center leading-relaxed">
-              Theme customizer updates color values in localStorage to persist selections.
+            <div className="pt-6 border-t border-border-custom/40 text-[10px] text-text-secondary/60 text-center leading-relaxed font-mono">
+              Local Storage configured to auto-persist accent variables.
             </div>
           </motion.div>
         </>
