@@ -1,0 +1,331 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Calendar, Phone } from 'lucide-react';
+
+export default function Contact() {
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+
+  const validate = () => {
+    const tempErrors = {};
+    if (!formData.name.trim()) {
+      tempErrors.name = 'Please enter your name.';
+    }
+    
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email.trim()) {
+      tempErrors.email = 'Please enter your email.';
+    } else if (!emailRegex.test(formData.email)) {
+      tempErrors.email = 'Please enter a valid email address.';
+    }
+
+    if (!formData.subject.trim()) {
+      tempErrors.subject = 'Please enter a subject.';
+    }
+
+    if (!formData.message.trim()) {
+      tempErrors.message = 'Please enter a message.';
+    } else if (formData.message.trim().length < 10) {
+      tempErrors.message = 'Message must be at least 10 characters long.';
+    }
+
+    setErrors(tempErrors);
+    return Object.keys(tempErrors).length === 0;
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    // Clear validation error when user types
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    setIsSubmitting(true);
+    setErrors({});
+    
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          // Get your free key from https://web3forms.com/ and replace this placeholder
+          access_key: "YOUR_ACCESS_KEY_HERE", 
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message
+        })
+      });
+
+      const result = await response.json();
+      if (result.success) {
+        setSubmitSuccess(true);
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setErrors({ submit: result.message || 'Something went wrong. Please try again.' });
+      }
+    } catch (error) {
+      setErrors({ submit: 'Failed to send message. Please check your network connection.' });
+    } finally {
+      setIsSubmitting(false);
+      setTimeout(() => setSubmitSuccess(false), 6000);
+    }
+  };
+
+  return (
+    <section id="contact" className="py-20 bg-bg-secondary relative overflow-hidden">
+      {/* Decorative Blob */}
+      <div className="absolute top-1/2 right-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl -z-10 -translate-y-1/2" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.5 }}
+            className="font-display font-extrabold text-3xl sm:text-4xl text-text-primary tracking-tight"
+          >
+            Get In Touch
+          </motion.h2>
+          <motion.div 
+            initial={{ width: 0 }}
+            whileInView={{ width: '80px' }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="h-1 bg-gradient-accent mx-auto mt-4 rounded-full"
+          />
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-text-secondary mt-4 text-base sm:text-lg"
+          >
+            Have a project in mind, a question to ask, or simply want to say hello? Drop a line below.
+          </motion.p>
+        </div>
+
+        {/* Content Layout Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start max-w-6xl mx-auto">
+          {/* Info Details Column */}
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-5 space-y-8 text-left"
+          >
+            <div>
+              <h3 className="font-display font-bold text-2xl text-text-primary">
+                Let's discuss details
+              </h3>
+              <p className="text-text-secondary text-sm sm:text-base mt-2 leading-relaxed">
+                I am responsive to emails and usually reply within 24 business hours. If you are starting a new project, please detail the primary scope or stack requirements.
+              </p>
+            </div>
+
+            {/* Quick Contacts */}
+            <div className="space-y-4">
+              {[
+                { icon: Mail, title: 'Email Address', detail: 'raneeshkumar1704@gmail.com', href: 'mailto:raneeshkumar1704@gmail.com' },
+                { icon: Phone, title: 'Phone / Mobile', detail: '+91 88708 21704', href: 'tel:+918870821704' },
+                { icon: MapPin, title: 'Physical Location', detail: 'Chennai, Tamil Nadu, India', href: null },
+                { icon: Calendar, title: 'Current Availability', detail: 'Open for Freelance & Contracts', href: null },
+              ].map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <div key={idx} className="flex gap-4 p-4 bg-bg-tertiary/60 border border-border-custom/80 rounded-xl items-center">
+                    <div className="p-3 bg-accent-muted border border-accent/20 rounded-lg text-accent shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-text-secondary">{item.title}</h4>
+                      {item.href ? (
+                        <a href={item.href} className="text-sm font-semibold text-text-primary hover:text-accent-start transition-colors duration-200">
+                          {item.detail}
+                        </a>
+                      ) : (
+                        <p className="text-sm font-semibold text-text-primary">{item.detail}</p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
+
+          {/* Form Fields Column */}
+          <motion.div 
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-7 bg-bg-tertiary border border-border-custom rounded-2xl p-6 sm:p-8 shadow-xl relative"
+          >
+            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                {/* Name */}
+                <div className="text-left">
+                  <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${
+                      errors.name ? 'border-red-500' : 'border-border-custom'
+                    }`}
+                    placeholder="John Doe"
+                    disabled={isSubmitting || submitSuccess}
+                  />
+                  {errors.name && (
+                    <span className="flex items-center gap-1 text-[11px] text-red-500 font-semibold mt-1">
+                      <AlertCircle className="w-3 h-3" />
+                      {errors.name}
+                    </span>
+                  )}
+                </div>
+
+                {/* Email */}
+                <div className="text-left">
+                  <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Email Address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${
+                      errors.email ? 'border-red-500' : 'border-border-custom'
+                    }`}
+                    placeholder="john@example.com"
+                    disabled={isSubmitting || submitSuccess}
+                  />
+                  {errors.email && (
+                    <span className="flex items-center gap-1 text-[11px] text-red-500 font-semibold mt-1">
+                      <AlertCircle className="w-3 h-3" />
+                      {errors.email}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Subject */}
+              <div className="text-left">
+                <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Subject</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleInputChange}
+                  className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${
+                    errors.subject ? 'border-red-500' : 'border-border-custom'
+                  }`}
+                  placeholder="Project inquiry / Collaboration"
+                  disabled={isSubmitting || submitSuccess}
+                />
+                {errors.subject && (
+                  <span className="flex items-center gap-1 text-[11px] text-red-500 font-semibold mt-1">
+                    <AlertCircle className="w-3 h-3" />
+                    {errors.subject}
+                  </span>
+                )}
+              </div>
+
+              {/* Message */}
+              <div className="text-left">
+                <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Message</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  rows="4"
+                  className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 resize-none ${
+                    errors.message ? 'border-red-500' : 'border-border-custom'
+                  }`}
+                  placeholder="Hi Raneesh, I'd like to collaborate with you on..."
+                  disabled={isSubmitting || submitSuccess}
+                />
+                {errors.message && (
+                  <span className="flex items-center gap-1 text-[11px] text-red-500 font-semibold mt-1">
+                    <AlertCircle className="w-3 h-3" />
+                    {errors.message}
+                  </span>
+                )}
+              </div>
+
+              {errors.submit && (
+                <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-500 rounded-lg text-xs font-semibold flex items-center gap-2 text-left">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{errors.submit}</span>
+                </div>
+              )}
+
+              {/* Submit trigger button */}
+              <button
+                type="submit"
+                disabled={isSubmitting || submitSuccess}
+                className="w-full py-3 bg-gradient-accent hover:brightness-110 text-white text-sm font-semibold rounded-lg shadow-md shadow-accent/15 hover:shadow-accent/25 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2"
+              >
+                {isSubmitting ? (
+                  <>
+                    <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                    </svg>
+                    <span>Sending Message...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    <span>Send Message</span>
+                  </>
+                )}
+              </button>
+            </form>
+
+            {/* Success Overlay Banner */}
+            <AnimatePresence>
+              {submitSuccess && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  className="absolute inset-0 bg-bg-tertiary rounded-2xl p-8 flex flex-col items-center justify-center text-center z-20 border border-accent/20"
+                >
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+                  >
+                    <CheckCircle2 className="w-16 h-16 text-emerald-500 mb-4 drop-shadow-[0_0_8px_rgba(16,185,129,0.3)]" />
+                  </motion.div>
+                  <h3 className="font-display font-extrabold text-2xl text-text-primary mb-2">Message Sent!</h3>
+                  <p className="text-text-secondary text-sm max-w-sm">
+                    Thank you for reaching out. Your message has been successfully transmitted. I'll get back to you shortly!
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
