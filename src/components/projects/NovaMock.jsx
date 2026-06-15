@@ -1,9 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ShoppingCart, Check, RefreshCw } from 'lucide-react';
 
 export default function NovaMock() {
   const [cart, setCart] = useState([]);
   const [checkoutStatus, setCheckoutStatus] = useState('idle'); // idle | loading | success
+
+  const checkoutTimeoutRef = useRef(null);
+  const resetTimeoutRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (checkoutTimeoutRef.current) clearTimeout(checkoutTimeoutRef.current);
+      if (resetTimeoutRef.current) clearTimeout(resetTimeoutRef.current);
+    };
+  }, []);
 
   const products = [
     { id: 1, name: 'Aether Headset', price: 99 },
@@ -26,10 +36,10 @@ export default function NovaMock() {
   const handleCheckout = () => {
     if (cart.length === 0) return;
     setCheckoutStatus('loading');
-    setTimeout(() => {
+    checkoutTimeoutRef.current = setTimeout(() => {
       setCheckoutStatus('success');
       setCart([]);
-      setTimeout(() => setCheckoutStatus('idle'), 3000);
+      resetTimeoutRef.current = setTimeout(() => setCheckoutStatus('idle'), 3000);
     }, 1500);
   };
 
@@ -57,7 +67,7 @@ export default function NovaMock() {
         </div>
       ) : (
         <>
-          <div className="space-y-1.5 my-3 flex-1 overflow-y-auto max-h-[110px]">
+          <div className="space-y-1.5 my-3 flex-1 overflow-y-auto">
             {products.map((product) => (
               <div key={product.id} className="flex items-center justify-between p-2 bg-gray-900/50 border border-gray-800 rounded-lg">
                 <div>

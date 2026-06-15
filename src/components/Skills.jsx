@@ -1,6 +1,28 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Code2, Server, Database, Wrench } from 'lucide-react';
+import {
+  ReactIcon,
+  JavaScriptIcon,
+  TypeScriptIcon,
+  TailwindIcon,
+  HtmlCssIcon,
+  FramerMotionIcon,
+  NodeIcon,
+  ExpressIcon,
+  RestApiIcon,
+  GraphQLIcon,
+  SocketIoIcon,
+  MongoIcon,
+  PostgresIcon,
+  FirebaseIcon,
+  DockerIcon,
+  AwsIcon,
+  GitIcon,
+  PostmanIcon,
+  FigmaIcon,
+  VsCodeIcon
+} from './BrandIcons';
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -15,32 +37,32 @@ export default function Skills() {
 
   const skillData = [
     // Frontend
-    { name: 'React', category: 'frontend', level: 90 },
-    { name: 'JavaScript (ES6+)', category: 'frontend', level: 92 },
-    { name: 'Tailwind CSS', category: 'frontend', level: 95 },
-    { name: 'HTML5 & CSS3', category: 'frontend', level: 95 },
-    { name: 'TypeScript', category: 'frontend', level: 80 },
-    { name: 'Framer Motion', category: 'frontend', level: 85 },
+    { name: 'React', category: 'frontend', icon: ReactIcon, color: '#61dafb' },
+    { name: 'JavaScript (ES6+)', category: 'frontend', icon: JavaScriptIcon, color: '#f7df1e' },
+    { name: 'Tailwind CSS', category: 'frontend', icon: TailwindIcon, color: '#38bdf8' },
+    { name: 'HTML5 & CSS3', category: 'frontend', icon: HtmlCssIcon, color: '#ef652a' },
+    { name: 'TypeScript', category: 'frontend', icon: TypeScriptIcon, color: '#3178c6' },
+    { name: 'Framer Motion', category: 'frontend', icon: FramerMotionIcon, color: '#ff00c8' },
     
     // Backend
-    { name: 'Node.js', category: 'backend', level: 88 },
-    { name: 'Express.js', category: 'backend', level: 90 },
-    { name: 'REST APIs', category: 'backend', level: 92 },
-    { name: 'GraphQL', category: 'backend', level: 78 },
-    { name: 'Socket.io', category: 'backend', level: 75 },
+    { name: 'Node.js', category: 'backend', icon: NodeIcon, color: '#339933' },
+    { name: 'Express.js', category: 'backend', icon: ExpressIcon, color: '#60a5fa' },
+    { name: 'REST APIs', category: 'backend', icon: RestApiIcon, color: '#3b82f6' },
+    { name: 'GraphQL', category: 'backend', icon: GraphQLIcon, color: '#e10098' },
+    { name: 'Socket.io', category: 'backend', icon: SocketIoIcon, color: '#ffffff' },
 
     // Database & Cloud
-    { name: 'MongoDB', category: 'database', level: 86 },
-    { name: 'PostgreSQL', category: 'database', level: 80 },
-    { name: 'Firebase', category: 'database', level: 85 },
-    { name: 'Docker', category: 'database', level: 70 },
-    { name: 'AWS (S3/EC2)', category: 'database', level: 68 },
+    { name: 'MongoDB', category: 'database', icon: MongoIcon, color: '#47a248' },
+    { name: 'PostgreSQL', category: 'database', icon: PostgresIcon, color: '#336791' },
+    { name: 'Firebase', category: 'database', icon: FirebaseIcon, color: '#f57c00' },
+    { name: 'Docker', category: 'database', icon: DockerIcon, color: '#2496ed' },
+    { name: 'AWS (S3/EC2)', category: 'database', icon: AwsIcon, color: '#ff9900' },
 
     // Tools
-    { name: 'Git & GitHub', category: 'tools', level: 90 },
-    { name: 'Postman', category: 'tools', level: 88 },
-    { name: 'Figma (Design)', category: 'tools', level: 75 },
-    { name: 'VS Code', category: 'tools', level: 95 },
+    { name: 'Git & GitHub', category: 'tools', icon: GitIcon, color: '#f05032' },
+    { name: 'Postman', category: 'tools', icon: PostmanIcon, color: '#ff6c37' },
+    { name: 'Figma (Design)', category: 'tools', icon: FigmaIcon, color: '#a259ff' },
+    { name: 'VS Code', category: 'tools', icon: VsCodeIcon, color: '#007acc' },
   ];
 
   const filteredSkills = activeCategory === 'all' 
@@ -107,36 +129,51 @@ export default function Skills() {
         {/* Skills Grid */}
         <motion.div 
           layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6 max-w-5xl mx-auto"
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 max-w-6xl mx-auto"
         >
           <AnimatePresence mode="popLayout">
-            {filteredSkills.map((skill, index) => (
-              <motion.div
-                key={skill.name}
-                layout
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
-                className="bg-bg-secondary border border-border-custom/50 p-5 rounded-xl flex flex-col justify-between shadow-sm"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <span className="font-display font-bold text-sm sm:text-base text-text-primary">{skill.name}</span>
-                  <span className="font-mono text-xs font-semibold text-accent">{skill.level}%</span>
-                </div>
-                
-                {/* Progress Bar Container */}
-                <div className="w-full h-2 bg-bg-tertiary rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
-                    className="h-full bg-gradient-accent rounded-full shadow-[0_0_8px_var(--glow-color)]"
+            {filteredSkills.map((skill) => {
+              const IconComponent = skill.icon;
+              return (
+                <motion.div
+                  key={skill.name}
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.25 }}
+                  whileHover={{ 
+                    y: -6, 
+                    scale: 1.03,
+                    borderColor: `${skill.color}60`
+                  }}
+                  className="group relative bg-bg-secondary/40 backdrop-blur-md border border-border-custom/30 p-6 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm cursor-default overflow-hidden transition-all duration-300"
+                >
+                  {/* Dynamic Radial Glow on hover */}
+                  <div 
+                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none -z-10 blur-xl"
+                    style={{
+                      background: `radial-gradient(circle at center, ${skill.color}15 0%, transparent 70%)`
+                    }}
                   />
-                </div>
-              </motion.div>
-            ))}
+                  
+                  {/* Icon Container with subtle background that glows on hover */}
+                  <div 
+                    className="w-16 h-16 rounded-2xl flex items-center justify-center bg-bg-primary border border-border-custom/50 mb-4 transition-all duration-300 group-hover:scale-105 group-hover:bg-bg-primary/80"
+                    style={{
+                      borderColor: 'var(--border-color)',
+                    }}
+                  >
+                    <IconComponent size={34} className="transition-transform duration-300 group-hover:scale-110" />
+                  </div>
+                  
+                  {/* Skill Name */}
+                  <span className="font-display font-semibold text-sm sm:text-base text-text-primary group-hover:text-text-primary transition-colors duration-300">
+                    {skill.name}
+                  </span>
+                </motion.div>
+              );
+            })}
           </AnimatePresence>
         </motion.div>
       </div>

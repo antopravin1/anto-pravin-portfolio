@@ -72,8 +72,8 @@ export default function AetheriaMock() {
         </div>
       </div>
 
-      <div className="bg-gray-950 border border-gray-800/60 rounded-lg p-2 font-mono text-[9px] space-y-1.5 min-h-[90px] flex flex-col justify-end">
-        <div className="text-gray-500 flex items-center gap-1 border-b border-gray-900 pb-1 mb-1 font-bold">
+      <div className="bg-gray-950 border border-gray-800/60 rounded-lg p-2 font-mono text-[9px] space-y-1.5 flex-1 flex flex-col justify-end overflow-y-auto mt-2 min-h-[80px]">
+        <div className="text-gray-500 flex items-center gap-1 border-b border-gray-900 pb-1 mb-1 font-bold shrink-0">
           <Terminal className="w-3 h-3 text-blue-400" /> Active Log Stream
         </div>
         {logs.map((log) => (

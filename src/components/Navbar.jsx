@@ -18,12 +18,21 @@ export default function Navbar({ setIsSettingsOpen }) {
 
   // Track window scroll to add background glassmorphism
   useEffect(() => {
+    let frameId;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      if (frameId) return;
+      frameId = requestAnimationFrame(() => {
+        const isScrolled = window.scrollY > 20;
+        setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev));
+        frameId = null;
+      });
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frameId) cancelAnimationFrame(frameId);
+    };
   }, []);
 
   // Intersection Observer for scroll spy

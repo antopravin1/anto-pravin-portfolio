@@ -34,17 +34,25 @@ export default function Footer() {
 
   // Update scroll progress
   useEffect(() => {
+    let frameId;
     const handleScroll = () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = height > 0 ? (winScroll / height) : 0;
-      
-      setScrollPercent(scrolled);
-      setShowScroll(winScroll > 300);
+      if (frameId) return;
+      frameId = requestAnimationFrame(() => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = height > 0 ? (winScroll / height) : 0;
+        
+        setScrollPercent(scrolled);
+        setShowScroll(winScroll > 300);
+        frameId = null;
+      });
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (frameId) cancelAnimationFrame(frameId);
+    };
   }, []);
 
   const scrollToTop = () => {

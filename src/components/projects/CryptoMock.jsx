@@ -9,29 +9,42 @@ export default function CryptoMock() {
   ]);
   const [pulse, setPulse] = useState({ BTC: null, ETH: null, SOL: null });
   const [search, setSearch] = useState('');
+  const [lastUpdated, setLastUpdated] = useState(() => new Date().toLocaleTimeString('en-US', { hour12: false }));
 
   useEffect(() => {
+    let timeoutId;
     const interval = setInterval(() => {
-      setCoins(prev => prev.map(coin => {
-        const isUp = Math.random() > 0.45;
-        const deltaPercent = (Math.random() * 0.15) * (isUp ? 1 : -1);
-        const newPrice = coin.price * (1 + deltaPercent / 100);
-        
-        // Trigger visual pulse highlight
-        setPulse(curr => ({ ...curr, [coin.symbol]: isUp ? 'up' : 'down' }));
-        setTimeout(() => {
-          setPulse(curr => ({ ...curr, [coin.symbol]: null }));
-        }, 600);
+      const pulseUpdates = {};
 
-        return {
-          ...coin,
-          price: parseFloat(newPrice.toFixed(2)),
-          change: parseFloat((coin.change + deltaPercent).toFixed(2))
-        };
-      }));
+      setCoins(prev => 
+        prev.map(coin => {
+          const isUp = Math.random() > 0.45;
+          const deltaPercent = (Math.random() * 0.15) * (isUp ? 1 : -1);
+          const newPrice = coin.price * (1 + deltaPercent / 100);
+          
+          pulseUpdates[coin.symbol] = isUp ? 'up' : 'down';
+          
+          return {
+            ...coin,
+            price: parseFloat(newPrice.toFixed(2)),
+            change: parseFloat((coin.change + deltaPercent).toFixed(2))
+          };
+        })
+      );
+
+      setPulse(pulseUpdates);
+      setLastUpdated(new Date().toLocaleTimeString('en-US', { hour12: false }));
+
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        setPulse({ BTC: null, ETH: null, SOL: null });
+      }, 600);
     }, 1800);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (timeoutId) clearTimeout(timeoutId);
+    };
   }, []);
 
   const filteredCoins = coins.filter(c => 
@@ -41,6 +54,7 @@ export default function CryptoMock() {
 
   return (
     <div className="bg-[#0b1120] border border-gray-800 rounded-xl p-4 w-full h-full text-left font-sans text-xs text-gray-300 select-none flex flex-col justify-between">
+      {/* Header */}
       <div className="flex items-center justify-between pb-2 border-b border-gray-800">
         <span className="font-bold text-white flex items-center gap-1">🪙 CryptoPulse Ticker</span>
         <input 
@@ -52,7 +66,8 @@ export default function CryptoMock() {
         />
       </div>
 
-      <div className="space-y-1.5 my-3 flex-1 overflow-y-auto max-h-[135px]">
+      {/* Expanded viewport coins list */}
+      <div className="space-y-1.5 my-3 flex-1 overflow-y-auto">
         {filteredCoins.map((coin) => {
           const coinPulse = pulse[coin.symbol];
           return (
@@ -90,6 +105,20 @@ export default function CryptoMock() {
             </div>
           );
         })}
+      </div>
+
+      {/* Live status bar */}
+      <div className="border-t border-gray-800 pt-2.5 flex items-center justify-between mt-auto">
+        <span className="text-[9px] text-gray-500 flex items-center gap-1.5 font-semibold">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+          </span>
+          Live Feed Active
+        </span>
+        <span className="text-[9px] text-gray-500 font-mono font-medium">
+          Refreshed: {lastUpdated}
+        </span>
       </div>
     </div>
   );

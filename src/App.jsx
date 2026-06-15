@@ -52,7 +52,10 @@ function adjustBrightness(hex, percent) {
 
 export default function App() {
   const [appearance, setAppearance] = useState(() => {
-    return localStorage.getItem('portfolio-appearance') || 'dark';
+    const saved = localStorage.getItem('portfolio-appearance');
+    if (saved) return saved;
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return prefersDark ? 'dark' : 'light';
   });
 
   const [accentColor, setAccentColor] = useState(() => {
@@ -94,13 +97,21 @@ export default function App() {
 
   // Track cursor position with custom CSS properties for dynamic spotlighting
   useEffect(() => {
+    let frameId;
     const handleMouseMove = (e) => {
-      const root = document.documentElement;
-      root.style.setProperty('--mouse-x', `${e.clientX}px`);
-      root.style.setProperty('--mouse-y', `${e.clientY}px`);
+      if (frameId) return;
+      frameId = requestAnimationFrame(() => {
+        const root = document.documentElement;
+        root.style.setProperty('--mouse-x', `${e.clientX}px`);
+        root.style.setProperty('--mouse-y', `${e.clientY}px`);
+        frameId = null;
+      });
     };
-    window.addEventListener('pointermove', handleMouseMove);
-    return () => window.removeEventListener('pointermove', handleMouseMove);
+    window.addEventListener('pointermove', handleMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener('pointermove', handleMouseMove);
+      if (frameId) cancelAnimationFrame(frameId);
+    };
   }, []);
 
   return (
@@ -151,7 +162,7 @@ export default function App() {
       
       <Navbar setIsSettingsOpen={setIsSettingsOpen} />
       
-      <main className="relative z-10">
+      <main className="relative z-20">
         <Hero />
         <About />
         <Skills />

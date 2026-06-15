@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, ArrowRight, Download } from 'lucide-react';
 import { Github, Linkedin, Twitter, Instagram, Youtube, Leetcode, Whatsapp, Facebook } from './Icons';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
 import profileImg from '../assets/profile.jpg';
 
 export default function Hero() {
@@ -34,23 +34,25 @@ export default function Hero() {
     return () => clearTimeout(timer);
   }, [currentText, isDeleting, roleIndex]);
 
-  // Card Tilt Effect
-  const [rotateX, setRotateX] = useState(0);
-  const [rotateY, setRotateY] = useState(0);
+  // Optimized Card Tilt Effect (using Framer Motion Values to bypass React re-renders)
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+
+  const rotateX = useTransform(tiltY, [-180, 180], [12, -12]);
+  const rotateY = useTransform(tiltX, [-180, 180], [-12, 12]);
 
   const handleMouseMove = (e) => {
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-    // Map to a max 12 degree rotation
-    setRotateX(-y / (rect.height / 2) * 12);
-    setRotateY(x / (rect.width / 2) * 12);
+    tiltX.set(x);
+    tiltY.set(y);
   };
 
   const handleMouseLeave = () => {
-    setRotateX(0);
-    setRotateY(0);
+    tiltX.set(0);
+    tiltY.set(0);
   };
 
   const scrollToSection = (id) => {
@@ -167,9 +169,10 @@ export default function Hero() {
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{
-              transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
+              rotateX,
+              rotateY,
               transformStyle: 'preserve-3d',
-              transition: 'transform 0.15s ease-out'
+              perspective: 1000
             }}
             className="w-full max-w-sm aspect-square bg-bg-secondary/40 border border-border-custom/50 rounded-2xl p-3 shadow-2xl relative overflow-hidden select-none hover:shadow-accent/15 group"
           >

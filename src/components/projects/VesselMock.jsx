@@ -49,62 +49,78 @@ export default function VesselMock() {
         </form>
       </div>
 
-      <div className="grid grid-cols-3 gap-1.5 my-3 h-28 overflow-y-auto">
+      <div className="grid grid-cols-3 gap-1.5 my-3 flex-1 overflow-y-auto">
         {/* Todo Column */}
-        <div className="bg-gray-950/40 p-1 border border-gray-900 rounded-lg space-y-1">
+        <div className="bg-gray-950/40 p-1.5 border border-gray-900 rounded-lg space-y-1.5 flex flex-col">
           <span className="text-[8px] font-bold uppercase tracking-wider text-gray-500 block mb-1">Todo</span>
-          {tasks.filter(t => t.status === 'todo').map(t => (
-            <div key={t.id} className="p-1.5 bg-gray-900 border border-gray-800 rounded flex flex-col justify-between gap-1 shadow-sm">
-              <span className="text-[9px] font-semibold text-white leading-tight break-all">{t.title}</span>
-              <button 
-                onClick={() => moveTask(t.id, 'right')} 
-                className="self-end p-0.5 rounded hover:bg-gray-800 text-purple-400 cursor-pointer active:scale-90"
-              >
-                <ArrowRight className="w-2.5 h-2.5" />
-              </button>
-            </div>
-          ))}
-        </div>
-
-        {/* Progress Column */}
-        <div className="bg-gray-950/40 p-1 border border-gray-900 rounded-lg space-y-1">
-          <span className="text-[8px] font-bold uppercase tracking-wider text-gray-500 block mb-1">Active</span>
-          {tasks.filter(t => t.status === 'progress').map(t => (
-            <div key={t.id} className="p-1.5 bg-gray-900 border border-purple-500/20 rounded flex flex-col justify-between gap-1 shadow-sm">
-              <span className="text-[9px] font-semibold text-white leading-tight break-all">{t.title}</span>
-              <div className="flex justify-between items-center mt-1">
-                <button 
-                  onClick={() => moveTask(t.id, 'left')} 
-                  className="p-0.5 rounded hover:bg-gray-800 text-purple-400 cursor-pointer active:scale-90"
-                >
-                  <ArrowLeft className="w-2.5 h-2.5" />
-                </button>
+          <div className="space-y-1.5 overflow-y-auto flex-1">
+            {tasks.filter(t => t.status === 'todo').map(t => (
+              <div key={t.id} className="p-1.5 bg-gray-900 border border-gray-800 rounded flex flex-col justify-between gap-1 shadow-sm">
+                <span className="text-[9px] font-semibold text-white leading-tight break-all">{t.title}</span>
                 <button 
                   onClick={() => moveTask(t.id, 'right')} 
-                  className="p-0.5 rounded hover:bg-gray-800 text-purple-400 cursor-pointer active:scale-90"
+                  className="self-end p-0.5 rounded hover:bg-gray-800 text-purple-400 cursor-pointer active:scale-90"
                 >
                   <ArrowRight className="w-2.5 h-2.5" />
                 </button>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+        </div>
+
+        {/* Progress Column */}
+        <div className="bg-gray-950/40 p-1.5 border border-gray-900 rounded-lg space-y-1.5 flex flex-col">
+          <span className="text-[8px] font-bold uppercase tracking-wider text-gray-500 block mb-1">Active</span>
+          <div className="space-y-1.5 overflow-y-auto flex-1">
+            {tasks.filter(t => t.status === 'progress').map(t => (
+              <div key={t.id} className="p-1.5 bg-gray-900 border border-purple-500/20 rounded flex flex-col justify-between gap-1 shadow-sm">
+                <span className="text-[9px] font-semibold text-white leading-tight break-all">{t.title}</span>
+                <div className="flex justify-between items-center mt-1">
+                  <button 
+                    onClick={() => moveTask(t.id, 'left')} 
+                    className="p-0.5 rounded hover:bg-gray-800 text-purple-400 cursor-pointer active:scale-90"
+                  >
+                    <ArrowLeft className="w-2.5 h-2.5" />
+                  </button>
+                  <button 
+                    onClick={() => moveTask(t.id, 'right')} 
+                    className="p-0.5 rounded hover:bg-gray-800 text-purple-400 cursor-pointer active:scale-90"
+                  >
+                    <ArrowRight className="w-2.5 h-2.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Done Column */}
-        <div className="bg-gray-950/40 p-1 border border-gray-900 rounded-lg space-y-1">
+        <div className="bg-gray-950/40 p-1.5 border border-gray-900 rounded-lg space-y-1.5 flex flex-col">
           <span className="text-[8px] font-bold uppercase tracking-wider text-gray-500 block mb-1">Done</span>
-          {tasks.filter(t => t.status === 'done').map(t => (
-            <div key={t.id} className="p-1.5 bg-gray-900/50 border border-gray-850 rounded flex flex-col justify-between gap-1 shadow-sm opacity-75">
-              <span className="text-[9px] font-semibold text-gray-400 line-through leading-tight break-all">{t.title}</span>
-              <button 
-                onClick={() => moveTask(t.id, 'left')} 
-                className="self-start p-0.5 rounded hover:bg-gray-800 text-purple-400 cursor-pointer active:scale-90"
-              >
-                <ArrowLeft className="w-2.5 h-2.5" />
-              </button>
-            </div>
-          ))}
+          <div className="space-y-1.5 overflow-y-auto flex-1">
+            {tasks.filter(t => t.status === 'done').map(t => (
+              <div key={t.id} className="p-1.5 bg-gray-900/50 border border-gray-850 rounded flex flex-col justify-between gap-1 shadow-sm opacity-75">
+                <span className="text-[9px] font-semibold text-gray-400 line-through leading-tight break-all">{t.title}</span>
+                <button 
+                  onClick={() => moveTask(t.id, 'left')} 
+                  className="self-start p-0.5 rounded hover:bg-gray-800 text-purple-400 cursor-pointer active:scale-90"
+                >
+                  <ArrowLeft className="w-2.5 h-2.5" />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
+      </div>
+
+      {/* Footer statistics */}
+      <div className="border-t border-gray-800 pt-2.5 flex items-center justify-between mt-auto">
+        <span className="text-[9px] text-gray-500 font-semibold">
+          Tasks: {tasks.length}
+        </span>
+        <span className="text-[9px] text-gray-500 font-medium font-mono">
+          Todo:{tasks.filter(t => t.status === 'todo').length} | Active:{tasks.filter(t => t.status === 'progress').length} | Done:{tasks.filter(t => t.status === 'done').length}
+        </span>
       </div>
     </div>
   );

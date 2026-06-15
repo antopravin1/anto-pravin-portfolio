@@ -1,8 +1,10 @@
-import { FolderGit2, Code, LineChart, ShoppingBag } from 'lucide-react';
-import AetheriaMock from './AetheriaMock';
-import NovaMock from './NovaMock';
-import CryptoMock from './CryptoMock';
-import VesselMock from './VesselMock';
+import React from 'react';
+import { FolderGit2, Code, LineChart, ShoppingBag, Lock, Palette } from 'lucide-react';
+
+const AetheriaMock = React.lazy(() => import('./AetheriaMock'));
+const OzzonMock = React.lazy(() => import('./OzzonMock'));
+const CryptoMock = React.lazy(() => import('./CryptoMock'));
+const ModernMakersMock = React.lazy(() => import('./ModernMakersMock'));
 
 export const projectsData = [
   {
@@ -28,24 +30,24 @@ export const projectsData = [
   },
   {
     id: 2,
-    title: 'Nova Commerce Hub',
+    title: 'OZZON Access Portal',
     category: 'fullstack',
-    desc: 'High-performance e-commerce platform with checkout baskets, Stripe payment gateways, and client catalog boards.',
-    longDesc: 'Nova Commerce Hub is a production-grade e-commerce application equipped with client shopping carts, catalog directories, administrative product tools, and automated checkout pipelines.',
-    challenge: 'Architecting safe, high-speed secure checkout workflows and maintaining synchronized inventory states between checkout carts and database values.',
-    solution: 'Engineered an offline-first cart manager using Zustand and synced transaction checkout operations securely with MongoDB backends using Stripe webhook triggers.',
+    desc: 'Secure client portal and administrative gateway for custom container space designs.',
+    longDesc: 'OZZON Access Portal is a secure dashboard gateway designed for staff and clients. It provides centralized login validation to manage active container projects, design assets, and order logistics.',
+    challenge: 'Implementing encrypted session validation and secure role-based credentials management.',
+    solution: 'Engineered a secure React-based validation interface backed by persistent token checks and SQL schemas.',
     features: [
-      'Stripe integration supporting card transactions and apple pay',
-      'Admin catalog dashboard tools supporting media inventory',
-      'Real-time item count limits with checkout blocks',
-      'Client purchase dashboard with billing and invoice receipts'
+      'Secure credentials authorization',
+      'Administrative access dashboard',
+      'Project progress order tracking',
+      'Centralized document storage gateway'
     ],
-    tech: ['React', 'Zustand', 'Node.js', 'MongoDB', 'Stripe'],
-    icon: ShoppingBag,
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Admin Security', 'SQL'],
+    icon: Lock,
     gradient: 'from-pink-600 to-rose-700',
-    github: 'https://github.com/Raneeshkumar',
-    demo: 'https://example.com',
-    mockComponent: NovaMock,
+    github: null,
+    demo: 'https://www.ozzon.online/',
+    mockComponent: OzzonMock,
   },
   {
     id: 3,
@@ -70,23 +72,23 @@ export const projectsData = [
   },
   {
     id: 4,
-    title: 'Vessel Planner System',
+    title: 'Modern Makers',
     category: 'frontend',
-    desc: 'Interactive drag-and-drop workflow planner for engineering teams, containing sub-task boards and audit trackers.',
-    longDesc: 'Vessel is a collaborative project planning system designed for agile developers, featuring drag status columns, priority matrices, assignees, and audit history logs.',
-    challenge: 'Structuring drag-and-drop workspace cards without layout shifting or drop lag on mobile browsers.',
-    solution: 'Utilized Framer Motion layout transition cards coupled with optimistic status updates on task lists to generate instantaneous task movement feedbacks.',
+    desc: 'Premium construction drawings, 3D home blueprints, and interior layouts catalog.',
+    longDesc: 'Modern Makers is a premium construction, architectural blueprinting, and interior design portfolio. It showcases customized 3D house configurations, space planning, and renovation services.',
+    challenge: 'Optimizing high-definition graphics and 3D architectural drawing galleries for fast load times.',
+    solution: 'Engineered a lazy-loaded image grid coupled with pre-rendered layouts and fluid interactive transitions.',
     features: [
-      'Dynamic status lanes supporting task drop migrations',
-      'Custom task creator supporting sub-task checks and tags',
-      'Automatic activity log audit trail tracking task actions',
-      'Team filters listing active users and lane tasks'
+      'Interactive 3D blueprint plans',
+      'High-definition interior galleries',
+      'Custom construction request guides',
+      'Dynamic space estimation logs'
     ],
-    tech: ['React', 'Tailwind CSS', 'Framer Motion', 'Lucide Icons'],
-    icon: FolderGit2,
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion', 'Media CDN'],
+    icon: Palette,
     gradient: 'from-purple-600 to-pink-700',
-    github: 'https://github.com/Raneeshkumar',
-    demo: 'https://example.com',
-    mockComponent: VesselMock,
+    github: null,
+    demo: 'https://modernmakers.online/',
+    mockComponent: ModernMakersMock,
   }
 ];

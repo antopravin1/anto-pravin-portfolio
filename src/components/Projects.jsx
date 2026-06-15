@@ -14,8 +14,8 @@ export default function Projects() {
     { id: 'frontend', label: 'Frontend' },
   ];
 
-  const filteredProjects = filter === 'all' 
-    ? projectsData 
+  const filteredProjects = filter === 'all'
+    ? projectsData
     : projectsData.filter(p => p.category === filter);
 
   return (
@@ -26,7 +26,7 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -35,14 +35,14 @@ export default function Projects() {
           >
             Selected Work
           </motion.h2>
-          <motion.div 
+          <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className="h-1 bg-gradient-accent mx-auto mt-4 rounded-full"
           />
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -59,11 +59,10 @@ export default function Projects() {
             <button
               key={opt.id}
               onClick={() => setFilter(opt.id)}
-              className={`px-5 py-2 text-xs sm:text-sm font-semibold tracking-wide border rounded-full transition-all duration-300 cursor-pointer ${
-                filter === opt.id
-                  ? 'bg-gradient-accent border-accent-start text-white shadow-md shadow-accent/20'
-                  : 'bg-bg-secondary border-border-custom text-text-secondary hover:text-text-primary hover:border-accent-start/40'
-              }`}
+              className={`px-5 py-2 text-xs sm:text-sm font-semibold tracking-wide border rounded-full transition-all duration-300 cursor-pointer ${filter === opt.id
+                ? 'bg-gradient-accent border-accent-start text-white shadow-md shadow-accent/20'
+                : 'bg-bg-secondary border-border-custom text-text-secondary hover:text-text-primary hover:border-accent-start/40'
+                }`}
             >
               {opt.label}
             </button>
@@ -71,8 +70,8 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid */}
-        <motion.div 
-          layout 
+        <motion.div
+          layout
           className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto"
         >
           <AnimatePresence mode="popLayout">
@@ -93,15 +92,15 @@ export default function Projects() {
                   <div className={`h-48 bg-gradient-to-br ${project.gradient} relative flex items-center justify-center p-6 transition-transform duration-500 overflow-hidden`}>
                     {/* Animated background shape */}
                     <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    
+
                     {/* Centered Graphic */}
-                    <motion.div 
+                    <motion.div
                       whileHover={{ scale: 1.1, rotate: 5 }}
                       className="p-5 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-white shadow-xl z-10"
                     >
                       <ProjectIcon className="w-10 h-10" />
                     </motion.div>
-                    
+
                     {/* Glowing effect inside Banner */}
                     <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
                   </div>
@@ -125,8 +124,8 @@ export default function Projects() {
                     {/* Tech Stack Badges */}
                     <div className="flex flex-wrap gap-2 mt-4">
                       {project.tech.slice(0, 4).map((t, idx) => (
-                        <span 
-                          key={idx} 
+                        <span
+                          key={idx}
                           className="px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-text-secondary bg-bg-tertiary border border-border-custom/80 rounded-md"
                         >
                           {t}
@@ -157,7 +156,7 @@ export default function Projects() {
       {/* Dynamic Project Showcase Detail Modal */}
       <AnimatePresence>
         {activeProject && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -170,11 +169,11 @@ export default function Projects() {
               exit={{ scale: 0.95, y: 20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass border border-border-custom rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl relative flex flex-col md:flex-row"
+              className="glass border border-border-custom rounded-3xl w-full max-w-5xl md:h-[560px] overflow-hidden shadow-2xl relative flex flex-col md:flex-row"
             >
-              
+
               {/* Left Side: Dynamic Interactive UI Showcase (Mockup Widget) */}
-              <div className="w-full md:w-1/2 bg-bg-tertiary/40 border-b md:border-b-0 md:border-r border-border-custom p-6 sm:p-8 flex flex-col justify-between items-center min-h-[300px]">
+              <div className="w-full md:w-1/2 bg-bg-tertiary/40 border-b md:border-b-0 md:border-r border-border-custom p-6 sm:p-8 flex flex-col justify-between items-center min-h-[300px] md:min-h-0 md:h-full">
                 <div className="w-full text-left pb-4">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-text-secondary block mb-1">
                     Live Simulator
@@ -187,10 +186,17 @@ export default function Projects() {
                     Interactive Sandbox UI
                   </h4>
                 </div>
-                
+
                 {/* Renders the custom interactive React mockup card */}
-                <div className="w-full max-w-sm flex-1 flex items-center justify-center">
-                  {React.createElement(activeProject.mockComponent)}
+                <div className="w-full max-w-[440px] h-[300px] flex items-center justify-center">
+                  <React.Suspense fallback={
+                    <div className="flex flex-col items-center justify-center gap-3 text-text-secondary">
+                      <div className="w-8 h-8 rounded-full border-2 border-accent-start/30 border-t-accent-start animate-spin" />
+                      <span className="text-xs font-semibold tracking-wide">Loading Sandbox...</span>
+                    </div>
+                  }>
+                    {React.createElement(activeProject.mockComponent)}
+                  </React.Suspense>
                 </div>
 
                 <p className="text-[10px] text-text-secondary/60 text-center mt-4 italic">
@@ -199,17 +205,17 @@ export default function Projects() {
               </div>
 
               {/* Right Side: Detailed engineering specifications */}
-              <div className="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between text-left h-[500px] md:h-auto overflow-y-auto">
-                
+              <div className="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between text-left h-[500px] md:h-full relative">
+
                 {/* Close trigger */}
-                <button 
+                <button
                   onClick={() => setActiveProject(null)}
                   className="absolute top-4 right-4 p-2 rounded-full bg-bg-tertiary/80 border border-border-custom hover:bg-bg-tertiary text-text-secondary hover:text-text-primary transition-colors cursor-pointer z-10"
                 >
                   <X className="w-4 h-4" />
                 </button>
 
-                <div className="space-y-6">
+                <div className="space-y-6 overflow-y-auto flex-1 pr-2 mb-4">
                   {/* Title & Tag */}
                   <div>
                     <span className="text-[10px] uppercase font-bold text-accent-start tracking-wider">
@@ -263,8 +269,8 @@ export default function Projects() {
                     <h4 className="text-xs font-bold uppercase tracking-wider text-text-primary">Built With</h4>
                     <div className="flex flex-wrap gap-1.5">
                       {activeProject.tech.map((t, idx) => (
-                        <span 
-                          key={idx} 
+                        <span
+                          key={idx}
                           className="px-2 py-0.5 text-[10px] font-semibold text-text-secondary bg-bg-tertiary border border-border-custom/50 rounded"
                         >
                           {t}
@@ -274,17 +280,19 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Footer Action Links */}
+                 {/* Footer Action Links */}
                 <div className="flex gap-4 pt-6 mt-6 border-t border-border-custom/50">
-                  <a
-                    href={activeProject.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 py-2.5 px-4 bg-bg-tertiary hover:bg-bg-tertiary/80 border border-border-custom text-text-primary text-xs font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-colors duration-200"
-                  >
-                    <Github className="w-4 h-4" />
-                    <span>Source Code</span>
-                  </a>
+                  {activeProject.github && (
+                    <a
+                      href={activeProject.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-2.5 px-4 bg-bg-tertiary hover:bg-bg-tertiary/80 border border-border-custom text-text-primary text-xs font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-colors duration-200"
+                    >
+                      <Github className="w-4 h-4" />
+                      <span>Source Code</span>
+                    </a>
+                  )}
                   <a
                     href={activeProject.demo}
                     target="_blank"
@@ -294,6 +302,17 @@ export default function Projects() {
                     <span>Launch Live Site</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
+                  <button
+                    onClick={() => {
+                      setActiveProject(null);
+                      setTimeout(() => {
+                        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                      }, 300);
+                    }}
+                    className="flex-1 py-2.5 px-4 bg-bg-tertiary hover:bg-bg-tertiary/80 border border-border-custom text-text-primary text-xs font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-colors duration-200"
+                  >
+                    <span>Contact Me</span>
+                  </button>
                 </div>
 
               </div>
