@@ -8,6 +8,7 @@ import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import SettingsPanel from './components/SettingsPanel';
+import CustomCursor from './components/CustomCursor';
 
 // Utility helper to convert hex colors to rgb values
 function hexToRgb(hex) {
@@ -64,6 +65,15 @@ export default function App() {
   });
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  const [mouseEffect, setMouseEffect] = useState(() => {
+    const saved = localStorage.getItem('portfolio-mouse-effect');
+    return saved || 'both';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('portfolio-mouse-effect', mouseEffect);
+  }, [mouseEffect]);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -160,6 +170,8 @@ export default function App() {
       
 
       
+      <CustomCursor cursorStyle={mouseEffect} />
+
       <Navbar setIsSettingsOpen={setIsSettingsOpen} />
       
       <main className="relative z-20">
@@ -181,6 +193,8 @@ export default function App() {
         setAppearance={setAppearance}
         accentColor={accentColor}
         setAccentColor={setAccentColor}
+        mouseEffect={mouseEffect}
+        setMouseEffect={setMouseEffect}
       />
     </div>
   );

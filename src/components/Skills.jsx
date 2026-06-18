@@ -12,9 +12,9 @@ import {
   ExpressIcon,
   RestApiIcon,
   GraphQLIcon,
-  SocketIoIcon,
-  MongoIcon,
-  PostgresIcon,
+  FastApiIcon,
+  MySqlIcon,
+  MsSqlIcon,
   FirebaseIcon,
   DockerIcon,
   AwsIcon,
@@ -38,22 +38,22 @@ export default function Skills() {
   const skillData = [
     // Frontend
     { name: 'React', category: 'frontend', icon: ReactIcon, color: '#61dafb' },
-    { name: 'JavaScript (ES6+)', category: 'frontend', icon: JavaScriptIcon, color: '#f7df1e' },
+    { name: 'JavaScript', category: 'frontend', icon: JavaScriptIcon, color: '#f7df1e' },
     { name: 'Tailwind CSS', category: 'frontend', icon: TailwindIcon, color: '#38bdf8' },
     { name: 'HTML5 & CSS3', category: 'frontend', icon: HtmlCssIcon, color: '#ef652a' },
     { name: 'TypeScript', category: 'frontend', icon: TypeScriptIcon, color: '#3178c6' },
     { name: 'Framer Motion', category: 'frontend', icon: FramerMotionIcon, color: '#ff00c8' },
-    
+
     // Backend
     { name: 'Node.js', category: 'backend', icon: NodeIcon, color: '#339933' },
     { name: 'Express.js', category: 'backend', icon: ExpressIcon, color: '#60a5fa' },
     { name: 'REST APIs', category: 'backend', icon: RestApiIcon, color: '#3b82f6' },
     { name: 'GraphQL', category: 'backend', icon: GraphQLIcon, color: '#e10098' },
-    { name: 'Socket.io', category: 'backend', icon: SocketIoIcon, color: '#ffffff' },
+    { name: 'FastAPI', category: 'backend', icon: FastApiIcon, color: '#05998b' },
 
     // Database & Cloud
-    { name: 'MongoDB', category: 'database', icon: MongoIcon, color: '#47a248' },
-    { name: 'PostgreSQL', category: 'database', icon: PostgresIcon, color: '#336791' },
+    { name: 'MySQL', category: 'database', icon: MySqlIcon, color: '#00758f' },
+    { name: 'MSSQL', category: 'database', icon: MsSqlIcon, color: '#cc292b' },
     { name: 'Firebase', category: 'database', icon: FirebaseIcon, color: '#f57c00' },
     { name: 'Docker', category: 'database', icon: DockerIcon, color: '#2496ed' },
     { name: 'AWS (S3/EC2)', category: 'database', icon: AwsIcon, color: '#ff9900' },
@@ -65,8 +65,8 @@ export default function Skills() {
     { name: 'VS Code', category: 'tools', icon: VsCodeIcon, color: '#007acc' },
   ];
 
-  const filteredSkills = activeCategory === 'all' 
-    ? skillData 
+  const filteredSkills = activeCategory === 'all'
+    ? skillData
     : skillData.filter(s => s.category === activeCategory);
 
   return (
@@ -77,7 +77,7 @@ export default function Skills() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -86,14 +86,14 @@ export default function Skills() {
           >
             My Tech Stack
           </motion.h2>
-          <motion.div 
+          <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className="h-1 bg-gradient-accent mx-auto mt-4 rounded-full"
           />
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -113,11 +113,10 @@ export default function Skills() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold tracking-wide border rounded-full transition-all duration-300 cursor-pointer ${
-                  isSelected
+                className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold tracking-wide border rounded-full transition-all duration-300 cursor-pointer ${isSelected
                     ? 'bg-gradient-accent border-accent-start text-white shadow-md shadow-accent/25'
                     : 'bg-bg-secondary border-border-custom text-text-secondary hover:text-text-primary hover:border-accent-start/40'
-                }`}
+                  }`}
               >
                 {Icon && <Icon className="w-4 h-4" />}
                 <span>{cat.label}</span>
@@ -127,7 +126,7 @@ export default function Skills() {
         </div>
 
         {/* Skills Grid */}
-        <motion.div 
+        <motion.div
           layout
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 max-w-6xl mx-auto"
         >
@@ -142,23 +141,23 @@ export default function Skills() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: 0.25 }}
-                  whileHover={{ 
-                    y: -6, 
+                  whileHover={{
+                    y: -6,
                     scale: 1.03,
                     borderColor: `${skill.color}60`
                   }}
                   className="group relative bg-bg-secondary/40 backdrop-blur-md border border-border-custom/30 p-6 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm cursor-default overflow-hidden transition-all duration-300"
                 >
                   {/* Dynamic Radial Glow on hover */}
-                  <div 
+                  <div
                     className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none -z-10 blur-xl"
                     style={{
                       background: `radial-gradient(circle at center, ${skill.color}15 0%, transparent 70%)`
                     }}
                   />
-                  
+
                   {/* Icon Container with subtle background that glows on hover */}
-                  <div 
+                  <div
                     className="w-16 h-16 rounded-2xl flex items-center justify-center bg-bg-primary border border-border-custom/50 mb-4 transition-all duration-300 group-hover:scale-105 group-hover:bg-bg-primary/80"
                     style={{
                       borderColor: 'var(--border-color)',
@@ -166,7 +165,7 @@ export default function Skills() {
                   >
                     <IconComponent size={34} className="transition-transform duration-300 group-hover:scale-110" />
                   </div>
-                  
+
                   {/* Skill Name */}
                   <span className="font-display font-semibold text-sm sm:text-base text-text-primary group-hover:text-text-primary transition-colors duration-300">
                     {skill.name}

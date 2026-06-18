@@ -85,6 +85,15 @@
   --glow-color: rgba(219, 39, 119, 0.08);
 }
 
+/* Dynamic text selection highlight matching active theme accent */
+::selection {
+  background-color: var(--accent-start);
+  color: #ffffff;
+}
+::-moz-selection {
+  background-color: var(--accent-start);
+  color: #ffffff;
+}
 
 body {
   background-color: var(--bg-primary);
@@ -143,5 +152,13 @@ body {
   background-image: 
     linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+}
+
+/* Hide default cursor on desktop when custom cursor is active */
+@media (min-width: 768px) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
 }
 

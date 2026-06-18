@@ -5,7 +5,7 @@ import { motion, useMotionValue, useTransform } from 'framer-motion';
 import profileImg from '../assets/profile.jpg';
 
 export default function Hero() {
-  const roles = ["Full-Stack Developer", "Creative Engineer", "UI/UX Specialist", "Problem Solver"];
+  const roles = ["Full-Stack Developer", "Creative Designer", "UI/UX Specialist", "Problem Solver"];
   const [roleIndex, setRoleIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -178,12 +178,12 @@ export default function Hero() {
           >
             {/* Background Accent Glow */}
             <div className="absolute inset-0 bg-gradient-to-tr from-accent-start/10 to-accent-end/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            
+
             {/* Inner frame containing image */}
             <div className="w-full h-full rounded-xl overflow-hidden relative border border-border-custom/40">
-              <img 
-                src={profileImg} 
-                alt="Raneesh Kumar" 
+              <img
+                src={profileImg}
+                alt="Raneesh Kumar"
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
               {/* Premium dark vignette overlay */}

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 export default function Footer() {
   const [showScroll, setShowScroll] = useState(false);
   const [scrollPercent, setScrollPercent] = useState(0);
-  
+
   // Newsletter state
   const [email, setEmail] = useState('');
   const [subscribeState, setSubscribeState] = useState('idle'); // idle | loading | success
@@ -41,7 +41,7 @@ export default function Footer() {
         const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
         const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         const scrolled = height > 0 ? (winScroll / height) : 0;
-        
+
         setScrollPercent(scrolled);
         setShowScroll(winScroll > 300);
         frameId = null;
@@ -80,7 +80,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-bg-secondary border-t border-border-custom pt-16 pb-8 relative overflow-hidden select-none">
-      
+
       {/* Ambient Blur Blobs */}
       <div className="absolute -bottom-10 -left-10 w-72 h-72 bg-accent-muted rounded-full blur-3xl pointer-events-none -z-10" />
       <div className="absolute top-1/3 right-10 w-96 h-96 bg-accent-muted/60 rounded-full blur-3xl pointer-events-none -z-10" />
@@ -89,10 +89,10 @@ export default function Footer() {
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-accent-start/40 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Upper Band: Call to Action + Premium Newsletter Signup */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-border-custom/60 items-center">
-          
+
           <div className="lg:col-span-6 space-y-2">
             <h3 className="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-text-primary">
               Let's create something <span className="text-gradient-accent">legendary</span>.
@@ -162,7 +162,7 @@ export default function Footer() {
 
         {/* Middle Band: Multi-Column Details */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 py-12 border-b border-border-custom/40 text-left">
-          
+
           {/* Column 1: Brand details & Live Clock Widget */}
           <div className="md:col-span-4 space-y-5">
             <div className="flex items-center gap-2 font-display font-extrabold text-xl tracking-wider text-accent-start">
@@ -202,7 +202,7 @@ export default function Footer() {
               ].map((link) => (
                 <li key={link.id} className="group flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent-start scale-0 group-hover:scale-100 transition-transform duration-200" />
-                  <button 
+                  <button
                     onClick={() => document.getElementById(link.id)?.scrollIntoView({ behavior: 'smooth' })}
                     className="hover:text-accent-start transition-colors duration-200 cursor-pointer text-left font-medium"
                   >
@@ -257,7 +257,7 @@ export default function Footer() {
               </span>
               Status
             </h4>
-            
+
             <div className="p-4 bg-bg-tertiary/60 border border-border-custom rounded-2xl flex flex-col space-y-3 shadow-sm hover:border-accent-start/35 hover:bg-bg-tertiary transition-all duration-300">
               <p className="text-xs font-semibold text-text-primary">
                 Available for Freelance & Contract work.
@@ -266,8 +266,8 @@ export default function Footer() {
                 Currently open to remote opportunities, UI/UX designing, and full-stack React projects.
               </p>
               <div className="pt-1">
-                <a 
-                  href="#contact" 
+                <a
+                  href="#contact"
                   onClick={(e) => {
                     e.preventDefault();
                     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
