@@ -9,6 +9,7 @@ const BrandIcon = ({ className, size, viewBox = '0 0 24 24', width, children, ..
       width={width || s}
       height={s}
       viewBox={viewBox}
+      shapeRendering="geometricPrecision"
       {...props}
     >
       {children}
@@ -26,9 +27,20 @@ export const ReactIcon = (props) => (
 );
 
 export const JavaScriptIcon = (props) => (
-  <BrandIcon viewBox="0 0 630 630" {...props}>
-    <rect width="630" height="630" fill="#f7df1e" rx="60" />
-    <path fill="#000000" d="m423.8 441.9c0 42.9-25.1 74.3-71 74.3-38.3 0-66.3-21.5-74.8-49.7l42.6-25.5c6.6 14.1 18.5 25.1 33.6 25.1 20.4 0 29.5-9.9 29.5-30.7v-205.8h49.9v212.3zm187.6-67.9c0 82.5-49.3 118.8-113.8 118.8-51.2 0-89-28.2-100.8-54.8l42.9-24.9c7.8 18.9 22.8 31.7 49.3 31.7 30 0 42.6-14.7 42.6-35.1v-2.1c-10.2 6.6-26.1 12.3-48 12.3-49.6 0-82.3-33-82.3-84.3 0-54.3 34.5-87.3 84.3-87.3 22.5 0 39.3 5.4 49.3 14.4v-11.4h48.6v237.9z" />
+  <BrandIcon viewBox="0 0 24 24" {...props}>
+    <rect width="24" height="24" rx="2" fill="#F7DF1E" />
+    <text
+      x="21.8"
+      y="21.2"
+      textAnchor="end"
+      fill="#232323"
+      fontFamily="Outfit, Inter, system-ui, sans-serif"
+      fontWeight="800"
+      fontSize="11.5"
+      letterSpacing="-0.2"
+    >
+      JS
+    </text>
   </BrandIcon>
 );
 
@@ -48,20 +60,20 @@ export const TailwindIcon = (props) => (
 export const HtmlCssIcon = (props) => {
   const s = props.size || 24;
   return (
-    <BrandIcon viewBox="0 0 52 24" width={s * 2.1} {...props}>
-      {/* HTML5 Shield on the left */}
-      <g transform="translate(1, 0)">
-        <path fill="#e34f26" d="M1.5 0h21l-1.9 21.2L12 24l-8.6-2.8z" />
-        <path fill="#ef652a" d="M12 2v19.8l6.8-1.9L20.3 3.6z" />
-        <path fill="#ebebeb" d="M12 8.4H8.4l-.2-2.8H12V3.6H5.2l.7 8h6.1zM12 15.6l-3.4-.9-.2-2.3H5.6l.4 4.5 6 1.7z" />
-        <path fill="#ffffff" d="M12 8.4h3.6l-.3 3.6H12v2.8h3.3l-.3 3.4-3 1v-2.8h2.8l.2-2.3H12z" />
+    <BrandIcon viewBox="0 0 48 24" width={s * 1.65} {...props}>
+      {/* HTML5 Shield */}
+      <g transform="translate(1.5, 1)">
+        <path fill="#E34F26" d="M1 0h18l-1.6 18.5L10 21l-7.4-2.5z" />
+        <path fill="#EF652A" d="M10 1.8v17.4l5.9-1.7L17.2 3.2z" />
+        <path fill="#FFFFFF" d="M10 7.2H6.7l-.2-2.3H10V2.7H4.1l.6 6.7H10V7.2zm0 5.9l-2.6-.7-.2-2H4.9l.3 3.9 4.8 1.4v-2.6z" opacity="0.92" />
+        <path fill="#FFFFFF" d="M10 7.2v2.2h2.8l-.3 2.9-2.5.7v2.6l4.7-1.4.6-7H10zm0-4.5v2.2h5.5l.2-2.2H10z" />
       </g>
-      {/* CSS3 Shield on the right */}
-      <g transform="translate(27, 0)">
-        <path fill="#1572B6" d="M1.5 0h21l-1.9 21.2L12 24l-8.6-2.8z" />
-        <path fill="#33A9DC" d="M12 2v19.8l6.8-1.9L20.3 3.6z" />
-        <path fill="#ebebeb" d="M12 8.4H8.4l-.2-2.8H12V3.6H5.2l.7 8h6.1zm0 5.6H8.2l-.2-2.8H12v2.8zM12 16.8l-3.4-.9-.2-2.3H5.6l.4 4.5 6 1.7z" />
-        <path fill="#ffffff" d="M12 8.4h3.6l-.3 3.6H12v2.8h3.3l-.3 3.4-3 1v-2.8h2.8l.2-2.3H12z" />
+      {/* CSS3 Shield */}
+      <g transform="translate(25.5, 1)">
+        <path fill="#1572B6" d="M1 0h18l-1.6 18.5L10 21l-7.4-2.5z" />
+        <path fill="#33A9DC" d="M10 1.8v17.4l5.9-1.7L17.2 3.2z" />
+        <path fill="#FFFFFF" d="M10 7.2H6.7l-.2-2.3H10V2.7H4.1l.6 6.7H10V7.2zm0 5.9l-2.6-.7-.2-2H4.9l.3 3.9 4.8 1.4v-2.6z" opacity="0.92" />
+        <path fill="#FFFFFF" d="M10 7.2v2.2h2.8l-.3 2.9-2.5.7v2.6l4.7-1.4.6-7H10zm0-4.5v2.2h5.5l.2-2.2H10z" />
       </g>
     </BrandIcon>
   );
@@ -88,9 +100,21 @@ export const NodeIcon = (props) => (
 );
 
 export const ExpressIcon = (props) => (
-  <BrandIcon {...props}>
-    <rect width="24" height="24" rx="5" fill="#1e1e1e" />
-    <text x="50%" y="58%" dominantBaseline="middle" textAnchor="middle" fill="#ffffff" fontFamily="Inter, system-ui, sans-serif" fontWeight="800" fontSize="11">EX</text>
+  <BrandIcon viewBox="0 0 24 24" {...props}>
+    <text
+      x="50%"
+      y="56%"
+      dominantBaseline="middle"
+      textAnchor="middle"
+      fill="currentColor"
+      className="text-text-primary"
+      fontFamily="Inter, system-ui, sans-serif"
+      fontWeight="400"
+      fontSize="14"
+      letterSpacing="-0.8"
+    >
+      ex
+    </text>
   </BrandIcon>
 );
 
@@ -119,13 +143,13 @@ export const FastApiIcon = (props) => (
   <BrandIcon viewBox="0 0 64 64" {...props}>
     <g transform="matrix(0.96564264,0,0,0.96251987,-899.3295,194.86874)">
       <circle
-         fill="#009688"
-         cx="964.56165"
-         cy="-169.22266"
-         r="33.234192" />
+        fill="#009688"
+        cx="964.56165"
+        cy="-169.22266"
+        r="33.234192" />
       <path
-         fill="#ffffff"
-         d="m 962.2685,-187.40837 -6.64403,14.80375 -3.03599,6.76393 -6.64456,14.80375 30.59142,-21.56768 h -14.35312 l 20.99715,-14.80375 z" />
+        fill="#ffffff"
+        d="m 962.2685,-187.40837 -6.64403,14.80375 -3.03599,6.76393 -6.64456,14.80375 30.59142,-21.56768 h -14.35312 l 20.99715,-14.80375 z" />
     </g>
   </BrandIcon>
 );
@@ -168,8 +192,14 @@ export const AwsIcon = (props) => (
 );
 
 export const GitIcon = (props) => (
-  <BrandIcon {...props}>
-    <path fill="#F05032" d="M22.68 11.28L12.72 1.32a1.88 1.88 0 0 0-2.64 0L8.24 3.16l2.84 2.84a2.82 2.82 0 0 1 3.52 0l2.84-2.84a1.88 1.88 0 0 0 0 2.64L14.6 8.64a2.82 2.82 0 0 1 0 3.52l2.84 2.84a1.88 1.88 0 0 0 2.64 0l2.6-2.6a1.88 1.88 0 0 0 0-2.64zM12 14.82a2.82 2.82 0 1 1 0-5.64 2.82 2.82 0 0 1 0 5.64zM3.16 8.24l7.16 7.16a1.88 1.88 0 0 0 2.64 0l1.84-1.84a2.82 2.82 0 0 1-3.52 0L8.44 16.4a1.88 1.88 0 0 0-2.64 0L1.32 12.72a1.88 1.88 0 0 0 0-2.64l1.84-1.84z" />
+  <BrandIcon viewBox="0 0 24 24" {...props}>
+    <path
+      fill="currentColor"
+      className="text-text-primary"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+    />
   </BrandIcon>
 );
 
@@ -182,12 +212,12 @@ export const PostmanIcon = (props) => (
 );
 
 export const FigmaIcon = (props) => (
-  <BrandIcon viewBox="0 0 24 24" fill="none" {...props}>
-    <path d="M8 2h4v8H8a4 4 0 1 1 0-8z" fill="#F24E1E" />
-    <path d="M12 2h4a4 4 0 0 1 0 8h-4V2z" fill="#FF7262" />
-    <path d="M8 10h4v8H8a4 4 0 1 1 0-8z" fill="#A259FF" />
-    <path d="M12 10h4a4 4 0 0 1 0 8h-4v-8z" fill="#1ABC9C" />
-    <path d="M8 18a4 4 0 0 1 4-4v8H8a4 4 0 0 1-4-4z" fill="#19B5FE" />
+  <BrandIcon viewBox="0 0 24 24" {...props}>
+    <path d="M8.5 2h3.5v6.67H8.5a3.33 3.33 0 1 1 0-6.67z" fill="#F24E1E" />
+    <path d="M12 2h3.5a3.33 3.33 0 0 1 0 6.67H12V2z" fill="#FF7262" />
+    <path d="M8.5 8.67H12v6.66H8.5a3.33 3.33 0 1 1 0-6.66z" fill="#A259FF" />
+    <path d="M12 12a3.33 3.33 0 1 1 6.67 0A3.33 3.33 0 0 1 12 12z" fill="#1ABC9C" />
+    <path d="M8.5 15.33H12v3.34a3.33 3.33 0 1 1-3.5-3.34z" fill="#0ACF83" />
   </BrandIcon>
 );
 
@@ -198,9 +228,11 @@ export const VsCodeIcon = (props) => (
 );
 
 export const MySqlIcon = (props) => (
-  <BrandIcon {...props}>
-    <rect width="24" height="24" rx="5" fill="#00758f" />
-    <text x="50%" y="58%" dominantBaseline="middle" textAnchor="middle" fill="#ffffff" fontFamily="Outfit, Inter, sans-serif" fontWeight="900" fontSize="7.5" letterSpacing="0.3">MySQL</text>
+  <BrandIcon viewBox="0 0 24 24" {...props}>
+    <path
+      fill="#00758F"
+      d="M20.6 18.2c-.8-.3-1.6-.5-2.5-.4-.4-.7-.9-1.4-1.5-2 .6-.9.9-1.9.7-2.8-.2-.7-.7-1.1-1.3-1-.5.1-.9.4-1.2.8-1-1.4-2.5-2.8-4.5-3.8-1.5-.8-3.3-1.3-5-1.2-.5 0-.8.2-.9.5-.1.3.1.7.4.9.9.6 1.8 1.4 2.5 2.4-1.1.4-2 .9-2.7 1.6-.2.2-.2.6 0 .8.2.2.5.2.8.1.9-.6 1.9-1.1 3-1.3.8.9 1.5 1.9 2.1 3-.6.1-1.3.2-1.9.5-.3.1-.4.4-.3.7.1.3.4.4.7.3.8-.2 1.6-.3 2.4-.2.8.6 1.8 1 2.9 1.1.4.8 1 1.4 1.7 1.8.3.2.7.1.8-.2.2-.3.1-.6-.2-.8-.5-.3-.9-.7-1.2-1.2.8.1 1.6.3 2.3.7.3.1.6 0 .8-.3.1-.3 0-.6-.4-.7zM9.2 9.4c-.3 0-.6-.2-.6-.5s.2-.5.6-.5c.3 0 .6.2.6.5s-.3.5-.6.5z"
+    />
   </BrandIcon>
 );
 
@@ -208,6 +240,70 @@ export const MsSqlIcon = (props) => (
   <BrandIcon {...props}>
     <rect width="24" height="24" rx="5" fill="#cc292b" />
     <text x="50%" y="58%" dominantBaseline="middle" textAnchor="middle" fill="#ffffff" fontFamily="Outfit, Inter, sans-serif" fontWeight="900" fontSize="7.5" letterSpacing="0.3">MSSQL</text>
+  </BrandIcon>
+);
+
+export const VueIcon = (props) => (
+  <BrandIcon {...props}>
+    <path fill="#41B883" d="M2 3h4l6 10.5L18 3h4L12 20.5 2 3z" />
+    <path fill="#35495E" d="M6 3h3.6L12 7.2 14.4 3H18l-6 10.5L6 3z" />
+  </BrandIcon>
+);
+
+export const BootstrapIcon = (props) => (
+  <BrandIcon viewBox="0 0 24 24" {...props}>
+    <path
+      fill="#7952B3"
+      d="M5.2 2.5h13.6c1.5 0 2.7 1.2 2.7 2.7v1.3c0 1.4.6 2.8 1.5 3.8.4.4.4 1 0 1.4-.9 1-1.5 2.4-1.5 3.8v1.3c0 1.5-1.2 2.7-2.7 2.7H5.2c-1.5 0-2.7-1.2-2.7-2.7v-1.3c0-1.4-.6-2.8-1.5-3.8-.4-.4-.4-1 0-1.4.9-1 1.5-2.4 1.5-3.8V5.2c0-1.5 1.2-2.7 2.7-2.7z"
+    />
+    <path
+      fill="#FFFFFF"
+      d="M9.2 6.8h3.7c1.6 0 2.6.8 2.6 2.1 0 .9-.6 1.6-1.4 1.9v.1c1.1.2 1.8 1 1.8 2.1 0 1.5-1.1 2.4-2.9 2.4H9.2V6.8zm1.6 3.5h1.8c.9 0 1.4-.4 1.4-1.1 0-.7-.5-1.1-1.3-1.1h-1.9v2.2zm0 3.8h2c1 0 1.5-.4 1.5-1.2 0-.8-.5-1.2-1.6-1.2h-1.9v2.4z"
+    />
+  </BrandIcon>
+);
+
+export const PythonIcon = (props) => (
+  <BrandIcon {...props}>
+    <path fill="#3776AB" d="M11.9 2C7.8 2 8.1 3.8 8.1 3.8v1.9h4v.6H6.5S4 6 4 9.7s2.2 3.6 2.2 3.6h1.3v-1.8s-.1-2.2 2.1-2.2h3.7s2.1 0 2.1-2V4.1S15.7 2 11.9 2zm-1.9 1.2c.4 0 .7.3.7.7s-.3.7-.7.7-.7-.3-.7-.7.3-.7.7-.7z" />
+    <path fill="#FFD43B" d="M12.1 22c4.1 0 3.8-1.8 3.8-1.8v-1.9h-4v-.6h5.6S20 18 20 14.3s-2.2-3.6-2.2-3.6h-1.3v1.8s.1 2.2-2.1 2.2h-3.7s-2.1 0-2.1 2v3.2S8.3 22 12.1 22zm1.9-1.2c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7z" />
+  </BrandIcon>
+);
+
+export const DjangoIcon = (props) => (
+  <BrandIcon {...props}>
+    <rect width="24" height="24" rx="5" fill="#092E20" />
+    <text x="50%" y="58%" dominantBaseline="middle" textAnchor="middle" fill="#ffffff" fontFamily="Outfit, Inter, sans-serif" fontWeight="900" fontSize="10">dj</text>
+  </BrandIcon>
+);
+
+export const IonicIcon = (props) => (
+  <BrandIcon {...props}>
+    <circle cx="12" cy="12" r="9.5" fill="none" stroke="#3880FF" strokeWidth="1.8" />
+    <circle cx="12" cy="12" r="4.2" fill="#3880FF" />
+    <circle cx="18.6" cy="5.4" r="1.8" fill="#3880FF" />
+  </BrandIcon>
+);
+
+export const PlayConsoleIcon = (props) => (
+  <BrandIcon {...props}>
+    <path fill="#4285F4" d="M4 3.5v17c0 .6.6 1 1.1.7l9.2-9.2L5.1 2.8C4.6 2.5 4 2.9 4 3.5z" />
+    <path fill="#34A853" d="M14.3 12l3.1-3.1-11.2-6.4c-.4-.2-.8-.1-1.1.3L14.3 12z" />
+    <path fill="#FBBC05" d="M17.4 15.1L20.5 13.3c.7-.4.7-1.4 0-1.8l-3.1-1.8L14.3 12l3.1 3.1z" />
+    <path fill="#EA4335" d="M14.3 12L5.1 21.2c.3.4.7.5 1.1.3l11.2-6.4L14.3 12z" />
+  </BrandIcon>
+);
+
+export const SwaggerIcon = (props) => (
+  <BrandIcon {...props}>
+    <circle cx="12" cy="12" r="10.5" fill="#85EA2D" />
+    <text x="50%" y="56%" dominantBaseline="middle" textAnchor="middle" fill="#173647" fontFamily="monospace" fontWeight="900" fontSize="9">{`{...}`}</text>
+  </BrandIcon>
+);
+
+export const AiToolsIcon = (props) => (
+  <BrandIcon fill="none" stroke="#8b5cf6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" fill="#8b5cf6" fillOpacity="0.2" />
   </BrandIcon>
 );
 

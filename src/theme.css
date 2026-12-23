@@ -1,0 +1,27 @@
+@theme inline {
+  --color-accent-start: var(--accent-start);
+  --color-accent-end: var(--accent-end);
+  --color-accent: var(--accent-start);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+  --color-border-custom: var(--border-color);
+  --color-glow: var(--glow-color);
+
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+
+  --animate-orb-drift-1: orb-drift-1 25s ease-in-out infinite;
+  --animate-orb-drift-2: orb-drift-2 30s ease-in-out infinite;
+  --animate-orb-drift-3: orb-drift-3 22s ease-in-out infinite;
+}

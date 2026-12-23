@@ -2,26 +2,25 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Code2, Server, Database, Wrench } from 'lucide-react';
 import {
-  ReactIcon,
+  VueIcon,
   JavaScriptIcon,
-  TypeScriptIcon,
-  TailwindIcon,
   HtmlCssIcon,
-  FramerMotionIcon,
+  BootstrapIcon,
   NodeIcon,
   ExpressIcon,
-  RestApiIcon,
-  GraphQLIcon,
+  PythonIcon,
+  DjangoIcon,
   FastApiIcon,
+  RestApiIcon,
+  MongoIcon,
   MySqlIcon,
-  MsSqlIcon,
-  FirebaseIcon,
-  DockerIcon,
-  AwsIcon,
+  IonicIcon,
+  PlayConsoleIcon,
   GitIcon,
-  PostmanIcon,
   FigmaIcon,
-  VsCodeIcon
+  SwaggerIcon,
+  VsCodeIcon,
+  AiToolsIcon
 } from './BrandIcons';
 
 export default function Skills() {
@@ -31,38 +30,37 @@ export default function Skills() {
     { id: 'all', label: 'All Tech' },
     { id: 'frontend', label: 'Frontend', icon: Code2 },
     { id: 'backend', label: 'Backend', icon: Server },
-    { id: 'database', label: 'Database & Cloud', icon: Database },
+    { id: 'database', label: 'Database & App', icon: Database },
     { id: 'tools', label: 'Tools', icon: Wrench },
   ];
 
   const skillData = [
     // Frontend
-    { name: 'React', category: 'frontend', icon: ReactIcon, color: '#61dafb' },
+    { name: 'Vue.js', category: 'frontend', icon: VueIcon, color: '#41b883' },
     { name: 'JavaScript', category: 'frontend', icon: JavaScriptIcon, color: '#f7df1e' },
-    { name: 'Tailwind CSS', category: 'frontend', icon: TailwindIcon, color: '#38bdf8' },
     { name: 'HTML5 & CSS3', category: 'frontend', icon: HtmlCssIcon, color: '#ef652a' },
-    { name: 'TypeScript', category: 'frontend', icon: TypeScriptIcon, color: '#3178c6' },
-    { name: 'Framer Motion', category: 'frontend', icon: FramerMotionIcon, color: '#ff00c8' },
+    { name: 'Bootstrap', category: 'frontend', icon: BootstrapIcon, color: '#7952b3' },
 
     // Backend
     { name: 'Node.js', category: 'backend', icon: NodeIcon, color: '#339933' },
     { name: 'Express.js', category: 'backend', icon: ExpressIcon, color: '#60a5fa' },
-    { name: 'REST APIs', category: 'backend', icon: RestApiIcon, color: '#3b82f6' },
-    { name: 'GraphQL', category: 'backend', icon: GraphQLIcon, color: '#e10098' },
+    { name: 'Python', category: 'backend', icon: PythonIcon, color: '#3776ab' },
+    { name: 'Django', category: 'backend', icon: DjangoIcon, color: '#092e20' },
     { name: 'FastAPI', category: 'backend', icon: FastApiIcon, color: '#05998b' },
+    { name: 'Auth & RBAC', category: 'backend', icon: RestApiIcon, color: '#3b82f6' },
 
-    // Database & Cloud
+    // Database & App Development
+    { name: 'MongoDB', category: 'database', icon: MongoIcon, color: '#47a248' },
     { name: 'MySQL', category: 'database', icon: MySqlIcon, color: '#00758f' },
-    { name: 'MSSQL', category: 'database', icon: MsSqlIcon, color: '#cc292b' },
-    { name: 'Firebase', category: 'database', icon: FirebaseIcon, color: '#f57c00' },
-    { name: 'Docker', category: 'database', icon: DockerIcon, color: '#2496ed' },
-    { name: 'AWS (S3/EC2)', category: 'database', icon: AwsIcon, color: '#ff9900' },
+    { name: 'Ionic Framework', category: 'database', icon: IonicIcon, color: '#3880ff' },
+    { name: 'Play Console', category: 'database', icon: PlayConsoleIcon, color: '#34a853' },
 
     // Tools
     { name: 'Git & GitHub', category: 'tools', icon: GitIcon, color: '#f05032' },
-    { name: 'Postman', category: 'tools', icon: PostmanIcon, color: '#ff6c37' },
-    { name: 'Figma (Design)', category: 'tools', icon: FigmaIcon, color: '#a259ff' },
+    { name: 'Figma', category: 'tools', icon: FigmaIcon, color: '#a259ff' },
+    { name: 'Swagger', category: 'tools', icon: SwaggerIcon, color: '#85ea2d' },
     { name: 'VS Code', category: 'tools', icon: VsCodeIcon, color: '#007acc' },
+    { name: 'Antigravity & Claude', category: 'tools', icon: AiToolsIcon, color: '#8b5cf6' },
   ];
 
   const filteredSkills = activeCategory === 'all'
@@ -78,10 +76,10 @@ export default function Skills() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.5 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="font-display font-extrabold text-3xl sm:text-4xl text-text-primary tracking-tight"
           >
             My Tech Stack
@@ -89,18 +87,18 @@ export default function Skills() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="h-1 bg-gradient-accent mx-auto mt-4 rounded-full"
           />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="text-text-secondary mt-4 text-base sm:text-lg"
           >
-            I leverage modern libraries and developer workflows to create performant, responsive web apps.
+            I leverage modern web, cross-platform mobile, and backend technologies to build scalable enterprise applications.
           </motion.p>
         </div>
 
@@ -114,8 +112,8 @@ export default function Skills() {
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
                 className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold tracking-wide border rounded-full transition-all duration-300 cursor-pointer ${isSelected
-                    ? 'bg-gradient-accent border-accent-start text-white shadow-md shadow-accent/25'
-                    : 'bg-bg-secondary border-border-custom text-text-secondary hover:text-text-primary hover:border-accent-start/40'
+                  ? 'bg-gradient-accent border-accent-start text-white shadow-md shadow-accent/25'
+                  : 'bg-bg-secondary border-border-custom text-text-secondary hover:text-text-primary hover:border-accent-start/40'
                   }`}
               >
                 {Icon && <Icon className="w-4 h-4" />}
@@ -137,16 +135,17 @@ export default function Skills() {
                 <motion.div
                   key={skill.name}
                   layout
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 22, scale: 0.94 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.12 }}
                   exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   whileHover={{
                     y: -6,
                     scale: 1.03,
                     borderColor: `${skill.color}60`
                   }}
-                  className="group relative bg-bg-secondary/40 backdrop-blur-md border border-border-custom/30 p-6 rounded-2xl flex flex-col items-center justify-center text-center shadow-sm cursor-default overflow-hidden transition-all duration-300"
+                  className="group relative luxury-card p-6 rounded-2xl flex flex-col items-center justify-center text-center cursor-default overflow-hidden"
                 >
                   {/* Dynamic Radial Glow on hover */}
                   <div

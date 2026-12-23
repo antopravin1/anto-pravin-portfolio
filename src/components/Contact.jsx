@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Calendar, Phone } from 'lucide-react';
+import { Mail, Globe, Send, CheckCircle2, AlertCircle, Phone } from 'lucide-react';
+import { Github, Linkedin } from './Icons';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
@@ -92,10 +93,10 @@ export default function Contact() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.5 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="font-display font-extrabold text-3xl sm:text-4xl text-text-primary tracking-tight"
           >
             Get In Touch
@@ -103,15 +104,15 @@ export default function Contact() {
           <motion.div 
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="h-1 bg-gradient-accent mx-auto mt-4 rounded-full"
           />
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="text-text-secondary mt-4 text-base sm:text-lg"
           >
             Have a project in mind, a question to ask, or simply want to say hello? Drop a line below.
@@ -124,8 +125,8 @@ export default function Contact() {
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 space-y-8 text-left"
           >
             <div>
@@ -138,30 +139,52 @@ export default function Contact() {
             </div>
 
             {/* Quick Contacts */}
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               {[
-                { icon: Mail, title: 'Email Address', detail: 'raneeshkumar1704@gmail.com', href: 'mailto:raneeshkumar1704@gmail.com' },
-                { icon: Phone, title: 'Phone / Mobile', detail: '+91 88708 21704', href: 'tel:+918870821704' },
-                { icon: MapPin, title: 'Physical Location', detail: 'Chennai, Tamil Nadu, India', href: null },
-                { icon: Calendar, title: 'Current Availability', detail: 'Open for Freelance & Contracts', href: null },
+                { icon: Mail, title: 'Email', detail: 'antopravin1@gmail.com', href: 'mailto:antopravin1@gmail.com', external: false, accentText: true },
+                { icon: Phone, title: 'Phone', detail: '+91-867-500-9009', href: 'tel:+918675009009', external: false },
+                { icon: Linkedin, title: 'LinkedIn', detail: 'linkedin.com/in/antony-pravin', href: 'https://www.linkedin.com/in/antony-pravin/', external: true },
+                { icon: Github, title: 'GitHub', detail: 'github.com/antopravin1', href: 'https://github.com/antopravin1', external: true },
+                { icon: Globe, title: 'Location', detail: 'Tuticorin, Tamil Nadu, India', href: null, external: false },
               ].map((item, idx) => {
                 const Icon = item.icon;
+                const CardTag = item.href ? motion.a : motion.div;
+                const linkProps = item.href
+                  ? {
+                      href: item.href,
+                      ...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
+                    }
+                  : {};
+
                 return (
-                  <div key={idx} className="flex gap-4 p-4 bg-bg-tertiary/60 border border-border-custom/80 rounded-xl items-center">
-                    <div className="p-3 bg-accent-muted border border-accent/20 rounded-lg text-accent shrink-0">
+                  <CardTag
+                    key={item.title}
+                    {...linkProps}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.15 }}
+                    transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -3, x: 4 }}
+                    className={`group flex gap-4 p-4 sm:p-4.5 luxury-card rounded-2xl items-center ${item.href ? 'cursor-pointer' : 'cursor-default'}`}
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-accent-muted/80 text-accent flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105 group-hover:bg-accent-start group-hover:text-white group-hover:shadow-md group-hover:shadow-accent/20">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <div>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-text-secondary">{item.title}</h4>
-                      {item.href ? (
-                        <a href={item.href} className="text-sm font-semibold text-text-primary hover:text-accent-start transition-colors duration-200">
-                          {item.detail}
-                        </a>
-                      ) : (
-                        <p className="text-sm font-semibold text-text-primary">{item.detail}</p>
-                      )}
+                    <div className="min-w-0">
+                      <h4 className="text-[11px] font-bold uppercase tracking-widest text-text-secondary/75">
+                        {item.title}
+                      </h4>
+                      <p
+                        className={`text-sm sm:text-base font-bold truncate transition-colors duration-250 mt-0.5 ${
+                          item.accentText
+                            ? 'text-accent-start'
+                            : 'text-text-primary group-hover:text-accent-start'
+                        }`}
+                      >
+                        {item.detail}
+                      </p>
                     </div>
-                  </div>
+                  </CardTag>
                 );
               })}
             </div>
@@ -171,9 +194,10 @@ export default function Contact() {
           <motion.div 
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 bg-bg-tertiary border border-border-custom rounded-2xl p-6 sm:p-8 shadow-xl relative"
+            viewport={{ once: false, amount: 0.15 }}
+            whileHover={{ y: -3 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 luxury-card rounded-2xl p-6 sm:p-8 relative"
           >
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -259,7 +283,7 @@ export default function Contact() {
                   className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 resize-none ${
                     errors.message ? 'border-red-500' : 'border-border-custom'
                   }`}
-                  placeholder="Hi Raneesh, I'd like to collaborate with you on..."
+                  placeholder="Hi Antony, I'd like to collaborate with you on..."
                   disabled={isSubmitting || submitSuccess}
                 />
                 {errors.message && (

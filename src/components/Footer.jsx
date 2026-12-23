@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, ArrowUp, Send, Check, Clock, MapPin } from 'lucide-react';
-import { Github, Linkedin, Twitter, Instagram, Youtube, Leetcode, Whatsapp, Facebook } from './Icons';
+import { Github, Linkedin, Whatsapp } from './Icons';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Footer() {
@@ -166,10 +166,10 @@ export default function Footer() {
           {/* Column 1: Brand details & Live Clock Widget */}
           <div className="md:col-span-4 space-y-5">
             <div className="flex items-center gap-2 font-display font-extrabold text-xl tracking-wider text-accent-start">
-              <span>RANEESH<span className="text-gradient-accent ml-0.5">.dev</span></span>
+              <span>ANTONY<span className="text-gradient-accent ml-0.5">.dev</span></span>
             </div>
             <p className="text-sm text-text-secondary leading-relaxed max-w-xs">
-              Crafting premium digital solutions blending elegant web user interfaces with sound, production-ready engineering.
+              Crafting scalable enterprise web and cross-platform mobile applications with Vue.js, Ionic, Node.js, MongoDB, Python, and Django.
             </p>
             {/* Live Clock Location Card */}
             <div className="inline-flex items-center gap-3 px-3.5 py-2 bg-bg-tertiary/75 border border-border-custom rounded-xl shadow-sm">
@@ -179,7 +179,7 @@ export default function Footer() {
               </div>
               <div className="flex flex-col text-left">
                 <span className="text-[10px] uppercase font-bold text-text-secondary/70 tracking-widest flex items-center gap-1">
-                  <MapPin className="w-2.5 h-2.5" /> Chennai, India
+                  <MapPin className="w-2.5 h-2.5" /> Tuticorin, India
                 </span>
                 <span className="text-xs font-semibold font-mono text-text-primary tracking-wide min-w-[75px]">
                   {timeStr || '12:00:00 PM'}
@@ -218,14 +218,10 @@ export default function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-widest text-text-primary">Social Networks</h4>
             <div className="flex flex-wrap gap-2.5 max-w-[240px]">
               {[
-                { icon: Github, href: "https://github.com/Raneeshkumar", label: "GitHub", brandClass: "text-black dark:text-white border-black/25 dark:border-white/25 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black hover:shadow-[0_0_10px_rgba(255,255,255,0.15)]" },
-                { icon: Linkedin, href: "https://www.linkedin.com/in/raneesh-kumar/", label: "LinkedIn", brandClass: "text-[#0077b5] border-[#0077b5]/25 hover:bg-[#0077b5]/10 hover:border-[#0077b5] hover:shadow-[0_0_10px_rgba(0,119,181,0.3)]" },
-                { icon: Twitter, href: "https://x.com/RaneeshKumar16", label: "Twitter", brandClass: "text-[#1da1f2] border-[#1da1f2]/25 hover:bg-[#1da1f2]/10 hover:border-[#1da1f2] hover:shadow-[0_0_10px_rgba(29,161,242,0.3)]" },
-                { icon: Instagram, href: "https://www.instagram.com/raneesh_1704?igsh=MWYxYzBvbm5raTY2aA==", label: "Instagram", brandClass: "text-[#e1306c] border-[#e1306c]/25 hover:bg-[#e1306c]/10 hover:border-[#e1306c] hover:shadow-[0_0_10px_rgba(225,48,108,0.3)]" },
-                { icon: Youtube, href: "https://youtube.com/@__unique_of_sr__?si=yVapQnvPf-r1o1lx", label: "YouTube", brandClass: "text-[#ff0000] border-[#ff0000]/25 hover:bg-[#ff0000]/10 hover:border-[#ff0000] hover:shadow-[0_0_10px_rgba(255,0,0,0.3)]" },
-                { icon: Whatsapp, href: "https://wa.me/918870821704", label: "WhatsApp", brandClass: "text-[#25d366] border-[#25d366]/25 hover:bg-[#25d366]/10 hover:border-[#25d366] hover:shadow-[0_0_10px_rgba(37,211,102,0.3)]" },
-                { icon: Facebook, href: "https://www.facebook.com/share/1CyK65FPRo/", label: "Facebook", brandClass: "text-[#1877f2] border-[#1877f2]/25 hover:bg-[#1877f2]/10 hover:border-[#1877f2] hover:shadow-[0_0_10px_rgba(24,119,242,0.3)]" },
-                { icon: Mail, href: "mailto:raneeshkumar1704@gmail.com", label: "Email", brandClass: "text-[#ea4335] border-[#ea4335]/25 hover:bg-[#ea4335]/10 hover:border-[#ea4335] hover:shadow-[0_0_10px_rgba(234,67,53,0.3)]" }
+                { icon: Github, href: "https://github.com/antopravin1", label: "GitHub", brandClass: "text-text-primary border-text-primary/25 hover:bg-text-primary/10 hover:border-text-primary hover:shadow-[0_0_10px_rgba(148,163,184,0.25)]" },
+                { icon: Linkedin, href: "https://www.linkedin.com/in/antony-pravin/", label: "LinkedIn", brandClass: "text-[#0077b5] border-[#0077b5]/25 hover:bg-[#0077b5]/10 hover:border-[#0077b5] hover:shadow-[0_0_10px_rgba(0,119,181,0.3)]" },
+                { icon: Whatsapp, href: "https://wa.me/918675009009", label: "WhatsApp", brandClass: "text-[#25d366] border-[#25d366]/25 hover:bg-[#25d366]/10 hover:border-[#25d366] hover:shadow-[0_0_10px_rgba(37,211,102,0.3)]" },
+                { icon: Mail, href: "mailto:antopravin1@gmail.com", label: "Email", brandClass: "text-[#ea4335] border-[#ea4335]/25 hover:bg-[#ea4335]/10 hover:border-[#ea4335] hover:shadow-[0_0_10px_rgba(234,67,53,0.3)]" }
               ].map((social, idx) => {
                 const Icon = social.icon;
                 return (
@@ -260,10 +256,10 @@ export default function Footer() {
 
             <div className="p-4 bg-bg-tertiary/60 border border-border-custom rounded-2xl flex flex-col space-y-3 shadow-sm hover:border-accent-start/35 hover:bg-bg-tertiary transition-all duration-300">
               <p className="text-xs font-semibold text-text-primary">
-                Available for Freelance & Contract work.
+                Available for Full-Stack &amp; Mobile Development.
               </p>
               <p className="text-xs text-text-secondary leading-relaxed">
-                Currently open to remote opportunities, UI/UX designing, and full-stack React projects.
+                Currently open to impactful opportunities in Vue.js, Ionic, Node.js, MongoDB, Python, and Django.
               </p>
               <div className="pt-1">
                 <a
@@ -285,13 +281,13 @@ export default function Footer() {
         {/* Large Decorative Signature Background Text */}
         <div className="absolute bottom-16 left-1/2 -translate-x-1/2 pointer-events-none select-none overflow-hidden w-full text-center opacity-[0.03] dark:opacity-[0.02]">
           <span className="font-display font-black text-[15vw] leading-none tracking-tighter text-transparent" style={{ WebkitTextStroke: '1.5px var(--text-primary)' }}>
-            RANEESH
+            ANTONY
           </span>
         </div>
 
         {/* Base Copyright and legal links */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-secondary text-center relative z-10">
-          <p>© {new Date().getFullYear()} Raneesh.dev. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Antony.dev. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <span className="text-[10px] px-2 py-0.5 rounded bg-bg-tertiary/80 border border-border-custom">v2.0.4</span>
             <span className="text-text-secondary/40">•</span>

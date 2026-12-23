@@ -27,10 +27,10 @@ export default function Projects() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.5 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="font-display font-extrabold text-3xl sm:text-4xl text-text-primary tracking-tight"
           >
             Selected Work
@@ -38,15 +38,15 @@ export default function Projects() {
           <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="h-1 bg-gradient-accent mx-auto mt-4 rounded-full"
           />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="text-text-secondary mt-4 text-base sm:text-lg"
           >
             A compilation of web engineering applications representing key design architectures, interactive UI samples, and codebases.
@@ -81,12 +81,14 @@ export default function Projects() {
                 <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 28, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.12 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.4 }}
+                  whileHover={{ y: -6, scale: 1.01 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => setActiveProject(project)}
-                  className="group glass border border-border-custom rounded-2xl overflow-hidden hover:border-accent/50 shadow-lg hover:shadow-accent/5 transition-all duration-300 text-left flex flex-col justify-between cursor-pointer"
+                  className="group luxury-card rounded-2xl overflow-hidden text-left flex flex-col justify-between cursor-pointer"
                 >
                   {/* Decorative Banner/Cover with custom Vector Icon representation */}
                   <div className={`h-48 bg-gradient-to-br ${project.gradient} relative flex items-center justify-center p-6 transition-transform duration-500 overflow-hidden`}>
@@ -293,15 +295,17 @@ export default function Projects() {
                       <span>Source Code</span>
                     </a>
                   )}
-                  <a
-                    href={activeProject.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 py-2.5 px-4 bg-gradient-accent hover:brightness-110 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-accent/15 transition-all duration-200 active:scale-95"
-                  >
-                    <span>Launch Live Site</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  {activeProject.demo && (
+                    <a
+                      href={activeProject.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-2.5 px-4 bg-gradient-accent hover:brightness-110 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-accent/15 transition-all duration-200 active:scale-95"
+                    >
+                      <span>Launch Live Site</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                   <button
                     onClick={() => {
                       setActiveProject(null);

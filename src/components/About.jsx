@@ -4,27 +4,27 @@ import { motion } from 'framer-motion';
 
 export default function About() {
   const stats = [
-    { number: '3+', label: 'Years Experience' },
-    { number: '25+', label: 'Projects Completed' },
-    { number: '15+', label: 'Clients Served' },
-    { number: '100%', label: 'Commitment' },
+    { number: '1.6+', label: 'Years Experience' },
+    { number: '10+', label: 'Enterprise Modules' },
+    { number: '6+', label: 'Major Projects' },
+    { number: '100%', label: 'End-to-End Ownership' },
   ];
 
   const pillars = [
     {
       icon: Layout,
-      title: 'Frontend Development',
-      desc: 'Crafting responsive, high-performance web applications with React, Vite, and tailwind design systems.',
+      title: 'Web & Mobile Interfaces',
+      desc: 'Building responsive web apps and cross-platform mobile experiences using Vue.js, Ionic Framework, Bootstrap, and interactive 2D/3D visualizations.',
     },
     {
       icon: Cpu,
       title: 'Backend & APIs',
-      desc: 'Building robust, secure backend architectures using Node.js, Express, and REST/GraphQL APIs.',
+      desc: 'Engineering scalable REST APIs, role-based access controls, and configurable workflows using Node.js, Express.js, Python, Django, and FastAPI.',
     },
     {
       icon: Database,
-      title: 'Database Architecture',
-      desc: 'Designing scalable database structures and writing optimized queries using MongoDB, PostgreSQL, or SQL.',
+      title: 'Database & Reporting',
+      desc: 'Designing MongoDB schemas, aggregation pipelines, MySQL databases, and dynamic Excel reporting engines via Google Sheets integration.',
     },
   ];
 
@@ -37,10 +37,10 @@ export default function About() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.5 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="font-display font-extrabold text-3xl sm:text-4xl text-text-primary tracking-tight"
           >
             About Me
@@ -48,18 +48,18 @@ export default function About() {
           <motion.div 
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="h-1 bg-gradient-accent mx-auto mt-4 rounded-full"
           />
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="text-text-secondary mt-4 text-base sm:text-lg"
           >
-            I am a passionate developer focused on building modern, responsive applications. I love solving complex algorithms and designing clean interfaces.
+            Full Stack Developer with 1.6+ years of hands-on experience building scalable enterprise web and cross-platform mobile applications across logistics and business domains.
           </motion.p>
         </div>
 
@@ -69,33 +69,34 @@ export default function About() {
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-6 space-y-6 text-left"
+            viewport={{ once: false, amount: 0.15 }}
+            whileHover={{ y: -4 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 space-y-6 text-left luxury-card p-6 sm:p-8 rounded-2xl"
           >
             <h3 className="font-display font-bold text-2xl text-text-primary">
-              My Mission is Design & Development Excellence
+              End-to-End Ownership &amp; Enterprise Engineering
             </h3>
             <p className="text-text-secondary leading-relaxed">
-              I started my journey as a self-taught creator, experimenting with layouts and backend engines. Over time, this grew into a profession where I collaborate with clients and teams to turn abstract blueprints into production-ready software.
+              I have proven end-to-end ownership of complete production platforms—from solely building the Container Yard mobile application in Ionic Framework and interactive 2D/3D yard visualization modules to architecting dynamic Excel reporting engines with Google Sheets integration.
             </p>
             <p className="text-text-secondary leading-relaxed">
-              Whether building a complex React frontend from scratch, designing API servers, or tuning database index behaviors, I strive for clean, documented code and modular structures that scale seamlessly.
+              Across logistics, container yard, warehouse booking, transport, and inventory domains, I specialize in role-based access control, configurable operational workflows, real-time dashboard analytics, and clean, reusable code.
             </p>
             
             {/* Quick highlights */}
             <div className="space-y-3 pt-2">
               <div className="flex items-center gap-3 text-text-primary font-medium text-sm">
                 <div className="w-2 h-2 rounded-full bg-gradient-accent" />
-                <span>Responsive Web & Mobile Layouts</span>
+                <span>Cross-Platform Mobile Apps (Ionic &amp; Vue.js)</span>
               </div>
               <div className="flex items-center gap-3 text-text-primary font-medium text-sm">
                 <div className="w-2 h-2 rounded-full bg-gradient-accent" />
-                <span>API integrations & Server Orchestration</span>
+                <span>Interactive 2D/3D Visualizations &amp; Fleet Asset UI</span>
               </div>
               <div className="flex items-center gap-3 text-text-primary font-medium text-sm">
                 <div className="w-2 h-2 rounded-full bg-gradient-accent" />
-                <span>State management with Redux, Context, or Zustand</span>
+                <span>Role-Based Access Control &amp; MongoDB Aggregations</span>
               </div>
             </div>
           </motion.div>
@@ -107,11 +108,12 @@ export default function About() {
               {stats.map((stat, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: '-100px' }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="bg-bg-tertiary border border-border-custom hover:border-accent/40 transition-colors duration-300 p-5 rounded-xl text-center shadow-md group"
+                  initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  whileHover={{ y: -5, scale: 1.02 }}
+                  transition={{ duration: 0.35, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  className="luxury-card p-5 rounded-2xl text-center group cursor-default"
                 >
                   <div className="font-display font-extrabold text-3xl sm:text-4xl text-gradient-accent group-hover:scale-105 transition-transform duration-300">
                     {stat.number}
@@ -130,13 +132,14 @@ export default function About() {
                 return (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-100px' }}
-                    transition={{ duration: 0.4, delay: index * 0.15 }}
-                    className="flex gap-4 p-4 bg-bg-tertiary/50 border border-border-custom/50 hover:bg-bg-tertiary transition-colors duration-300 rounded-xl items-start text-left"
+                    viewport={{ once: false, amount: 0.15 }}
+                    whileHover={{ y: -3, x: 4 }}
+                    transition={{ duration: 0.35, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    className="group flex gap-4 p-4.5 luxury-card rounded-2xl items-start text-left cursor-default"
                   >
-                    <div className="p-3 bg-accent-muted border border-accent/20 rounded-lg text-accent shrink-0 mt-0.5">
+                    <div className="p-3 bg-accent-muted rounded-xl text-accent shrink-0 mt-0.5 transition-all duration-300 group-hover:scale-105 group-hover:bg-accent-start group-hover:text-white group-hover:shadow-md group-hover:shadow-accent/20">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>

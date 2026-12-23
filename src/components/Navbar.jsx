@@ -84,7 +84,7 @@ export default function Navbar({ setIsSettingsOpen }) {
           className="flex items-center gap-2 cursor-pointer font-display font-extrabold text-xl tracking-wider select-none text-accent-start"
         >
           <Terminal className="w-6 h-6 animate-pulse" />
-          <span>RANEESH<span className="text-gradient-accent ml-0.5">.dev</span></span>
+          <span>ANTONY<span className="text-gradient-accent ml-0.5">.dev</span></span>
         </div>
 
         {/* Desktop Navigation */}

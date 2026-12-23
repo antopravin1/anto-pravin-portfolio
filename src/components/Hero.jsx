@@ -1,11 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, ArrowRight, Download } from 'lucide-react';
-import { Github, Linkedin, Twitter, Instagram, Youtube, Leetcode, Whatsapp, Facebook } from './Icons';
+import { Github, Linkedin, Whatsapp } from './Icons';
+import {
+  VueIcon,
+  IonicIcon,
+  NodeIcon,
+  MongoIcon,
+  PythonIcon,
+  DjangoIcon,
+  JavaScriptIcon,
+  ExpressIcon,
+  FastApiIcon,
+  FigmaIcon
+} from './BrandIcons';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import profileImg from '../assets/profile.jpg';
 
 export default function Hero() {
-  const roles = ["Full-Stack Developer", "Creative Designer", "UI/UX Specialist", "Problem Solver"];
+  const roles = ["Full-Stack Developer", "Vue.js & Ionic Engineer", "Python & Django Developer", "Enterprise UI Builder"];
   const [roleIndex, setRoleIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -83,7 +95,7 @@ export default function Hero() {
               Available for Freelance & Full-Time Roles
             </span>
             <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-text-primary tracking-tight leading-tight">
-              Hi, I'm <span className="text-gradient-accent drop-shadow-[0_0_15px_var(--glow-color)]">Raneesh Kumar</span>
+              Hi, I'm <span className="text-gradient-accent drop-shadow-[0_0_15px_var(--glow-color)]">Antony Pravin Kumar</span>
             </h1>
 
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-text-secondary h-12 mt-2 flex items-center">
@@ -100,7 +112,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="text-text-secondary text-base sm:text-lg max-w-xl leading-relaxed"
           >
-            Specializing in building high-performance React web applications, intuitive user experiences, and scalable backend infrastructure. Welcome to my digital workspace.
+            Specializing in building scalable enterprise web & cross-platform mobile applications with Vue.js, Ionic, Node.js, MongoDB, Python, Django, and FastAPI. Welcome to my digital workspace.
           </motion.p>
 
           {/* Action Call buttons */}
@@ -134,14 +146,10 @@ export default function Hero() {
           >
             <span className="text-xs font-semibold text-text-secondary uppercase tracking-widest shrink-0">Connect:</span>
             {[
-              { icon: Github, href: "https://github.com/Raneeshkumar", label: "GitHub", brandClass: "text-black dark:text-white border-black/25 dark:border-white/25 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black hover:shadow-[0_0_10px_rgba(255,255,255,0.15)]" },
-              { icon: Linkedin, href: "https://www.linkedin.com/in/raneesh-kumar/", label: "LinkedIn", brandClass: "text-[#0077b5] border-[#0077b5]/25 hover:bg-[#0077b5]/10 hover:border-[#0077b5] hover:shadow-[0_0_10px_rgba(0,119,181,0.3)]" },
-              { icon: Twitter, href: "https://x.com/RaneeshKumar16", label: "Twitter", brandClass: "text-[#1da1f2] border-[#1da1f2]/25 hover:bg-[#1da1f2]/10 hover:border-[#1da1f2] hover:shadow-[0_0_10px_rgba(29,161,242,0.3)]" },
-              { icon: Instagram, href: "https://www.instagram.com/raneesh_1704?igsh=MWYxYzBvbm5raTY2aA==", label: "Instagram", brandClass: "text-[#e1306c] border-[#e1306c]/25 hover:bg-[#e1306c]/10 hover:border-[#e1306c] hover:shadow-[0_0_10px_rgba(225,48,108,0.3)]" },
-              { icon: Youtube, href: "https://youtube.com/@__unique_of_sr__?si=yVapQnvPf-r1o1lx", label: "YouTube", brandClass: "text-[#ff0000] border-[#ff0000]/25 hover:bg-[#ff0000]/10 hover:border-[#ff0000] hover:shadow-[0_0_10px_rgba(255,0,0,0.3)]" },
-              { icon: Whatsapp, href: "https://wa.me/918870821704", label: "WhatsApp", brandClass: "text-[#25d366] border-[#25d366]/25 hover:bg-[#25d366]/10 hover:border-[#25d366] hover:shadow-[0_0_10px_rgba(37,211,102,0.3)]" },
-              { icon: Facebook, href: "https://www.facebook.com/share/1CyK65FPRo/", label: "Facebook", brandClass: "text-[#1877f2] border-[#1877f2]/25 hover:bg-[#1877f2]/10 hover:border-[#1877f2] hover:shadow-[0_0_10px_rgba(24,119,242,0.3)]" },
-              { icon: Mail, href: "mailto:raneeshkumar1704@gmail.com", label: "Email", brandClass: "text-[#ea4335] border-[#ea4335]/25 hover:bg-[#ea4335]/10 hover:border-[#ea4335] hover:shadow-[0_0_10px_rgba(234,67,53,0.3)]" },
+              { icon: Github, href: "https://github.com/antopravin1", label: "GitHub", brandClass: "text-text-primary border-text-primary/25 hover:bg-text-primary/10 hover:border-text-primary hover:shadow-[0_0_10px_rgba(148,163,184,0.25)]" },
+              { icon: Linkedin, href: "https://www.linkedin.com/in/antony-pravin/", label: "LinkedIn", brandClass: "text-[#0077b5] border-[#0077b5]/25 hover:bg-[#0077b5]/10 hover:border-[#0077b5] hover:shadow-[0_0_10px_rgba(0,119,181,0.3)]" },
+              { icon: Whatsapp, href: "https://wa.me/918675009009", label: "WhatsApp", brandClass: "text-[#25d366] border-[#25d366]/25 hover:bg-[#25d366]/10 hover:border-[#25d366] hover:shadow-[0_0_10px_rgba(37,211,102,0.3)]" },
+              { icon: Mail, href: "mailto:antopravin1@gmail.com", label: "Email", brandClass: "text-[#ea4335] border-[#ea4335]/25 hover:bg-[#ea4335]/10 hover:border-[#ea4335] hover:shadow-[0_0_10px_rgba(234,67,53,0.3)]" },
             ].map((social, index) => {
               const Icon = social.icon;
               return (
@@ -160,35 +168,85 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* 3D Tilt Card Profile Image */}
-        <div className="lg:col-span-5 flex justify-center items-center">
+        {/* Luxury Square Profile Card with Cloud-Floating Skill Logos */}
+        <div className="lg:col-span-5 flex justify-center items-center py-10 sm:py-12">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, rotateY: 15 }}
-            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-            transition={{ duration: 0.8 }}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={{
-              rotateX,
-              rotateY,
-              transformStyle: 'preserve-3d',
-              perspective: 1000
-            }}
-            className="w-full max-w-sm aspect-square bg-bg-secondary/40 border border-border-custom/50 rounded-2xl p-3 shadow-2xl relative overflow-hidden select-none hover:shadow-accent/15 group"
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7 }}
+            className="relative flex items-center justify-center w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] select-none group"
           >
-            {/* Background Accent Glow */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-accent-start/10 to-accent-end/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            {/* Soft Ambient Luxury Glow Behind Profile */}
+            <div className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-3xl bg-gradient-to-tr from-accent-start/20 via-transparent to-accent-end/20 blur-3xl opacity-70 pointer-events-none" />
 
-            {/* Inner frame containing image */}
-            <div className="w-full h-full rounded-xl overflow-hidden relative border border-border-custom/40">
-              <img
-                src={profileImg}
-                alt="Raneesh Kumar"
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-              />
-              {/* Premium dark vignette overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-bg-secondary/50 via-transparent to-transparent opacity-60 pointer-events-none" />
-            </div>
+            {/* Floating Cloud Skill Badges */}
+            {[
+              { name: 'Vue.js', icon: VueIcon, pos: 'top-[1%] left-[12%]', dur: 5.2, delay: 0, dx: 4, dy: -8 },
+              { name: 'Ionic Framework', icon: IonicIcon, pos: 'top-[-3%] left-[46%]', dur: 6.0, delay: 0.4, dx: -3, dy: -9 },
+              { name: 'Node.js', icon: NodeIcon, pos: 'top-[3%] right-[10%]', dur: 5.6, delay: 0.8, dx: -4, dy: -7 },
+              { name: 'Express.js', icon: ExpressIcon, pos: 'top-[27%] left-[-2%]', dur: 6.4, delay: 0.3, dx: 5, dy: -6 },
+              { name: 'MongoDB', icon: MongoIcon, pos: 'top-[27%] right-[-2%]', dur: 5.8, delay: 1.1, dx: -5, dy: -8 },
+              { name: 'Python', icon: PythonIcon, pos: 'bottom-[26%] left-[-2%]', dur: 6.2, delay: 0.6, dx: 4, dy: 7 },
+              { name: 'Django', icon: DjangoIcon, pos: 'bottom-[25%] right-[-2%]', dur: 5.4, delay: 1.4, dx: -4, dy: 8 },
+              { name: 'FastAPI', icon: FastApiIcon, pos: 'bottom-[2%] left-[12%]', dur: 6.6, delay: 0.9, dx: 3, dy: 7 },
+              { name: 'JavaScript', icon: JavaScriptIcon, pos: 'bottom-[-3%] left-[46%]', dur: 5.5, delay: 0.2, dx: -3, dy: 8 },
+              { name: 'Figma', icon: FigmaIcon, pos: 'bottom-[3%] right-[11%]', dur: 6.1, delay: 1.2, dx: -4, dy: 6 },
+            ].map((skill) => {
+              const Icon = skill.icon;
+              return (
+                <motion.div
+                  key={skill.name}
+                  animate={{
+                    y: [0, skill.dy, 0],
+                    x: [0, skill.dx, 0],
+                  }}
+                  transition={{
+                    duration: skill.dur,
+                    repeat: Infinity,
+                    repeatType: 'mirror',
+                    ease: 'easeInOut',
+                    delay: skill.delay,
+                  }}
+                  className={`absolute ${skill.pos} z-20`}
+                >
+                  <div
+                    title={skill.name}
+                    className="group/badge relative w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-bg-secondary/85 backdrop-blur-xl border border-border-custom/45 shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:border-accent-start/60 hover:shadow-[0_6px_18px_rgba(0,0,0,0.1)] cursor-default"
+                  >
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-text-primary text-bg-primary text-[10px] font-bold whitespace-nowrap opacity-0 scale-90 group-hover/badge:opacity-100 group-hover/badge:scale-100 transition-all duration-200 shadow-md">
+                      {skill.name}
+                    </span>
+                  </div>
+                </motion.div>
+              );
+            })}
+
+            {/* Center Luxury Rounded-Square Profile Card with 3D Tilt */}
+            <motion.div
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseLeave}
+              style={{
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d',
+                perspective: 1000,
+              }}
+              className="relative z-10 w-52 h-52 sm:w-72 sm:h-72 bg-bg-secondary/75 backdrop-blur-xl border border-border-custom/50 hover:border-accent-start/50 rounded-3xl p-2.5 sm:p-3 shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_10px_30px_rgba(0,0,0,0.12)] transition-all duration-300"
+            >
+              {/* Subtle Gradient Rim */}
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-accent-start/10 via-transparent to-accent-end/10 opacity-50 group-hover:opacity-90 transition-opacity duration-500 pointer-events-none" />
+
+              {/* Square Rounded Profile Photo */}
+              <div className="w-full h-full rounded-2xl overflow-hidden relative border border-border-custom/40 bg-bg-tertiary">
+                <img
+                  src={profileImg}
+                  alt="Antony Pravin Kumar"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-bg-secondary/40 via-transparent to-transparent opacity-50 pointer-events-none" />
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>

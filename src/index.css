@@ -1,109 +1,150 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 @import "tailwindcss";
+@import "./theme.css";
 
-@theme {
-  --color-accent-start: var(--accent-start);
-  --color-accent-end: var(--accent-end);
-  --color-accent: var(--accent-start); /* fallback */
-  --color-accent-hover: var(--accent-hover);
-  --color-accent-muted: var(--accent-muted);
-  --color-border-custom: var(--border-color);
-  --color-glow: var(--glow-color);
+/* ================================
+   KEYFRAMES
+================================ */
 
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-secondary: var(--bg-secondary);
-  --color-bg-tertiary: var(--bg-tertiary);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Outfit', sans-serif;
-
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-spin-slow: spin 20s linear infinite;
-  --animate-orb-drift-1: orb-drift-1 25s ease-in-out infinite;
-  --animate-orb-drift-2: orb-drift-2 30s ease-in-out infinite;
-  --animate-orb-drift-3: orb-drift-3 22s ease-in-out infinite;
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-15px); }
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
   }
 
-  @keyframes orb-drift-1 {
-    0%, 100% { transform: translate(0px, 0px) scale(1); }
-    33% { transform: translate(80px, -100px) scale(1.15); }
-    66% { transform: translate(-60px, 60px) scale(0.9); }
-  }
-
-  @keyframes orb-drift-2 {
-    0%, 100% { transform: translate(0px, 0px) scale(1); }
-    50% { transform: translate(-100px, 80px) scale(1.2); }
-  }
-
-  @keyframes orb-drift-3 {
-    0%, 100% { transform: translate(0px, 0px) scale(1); }
-    40% { transform: translate(90px, 50px) scale(0.85); }
+  50% {
+    transform: translateY(-15px);
   }
 }
 
+@keyframes orb-drift-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(80px, -100px) scale(1.15);
+  }
+
+  66% {
+    transform: translate(-60px, 60px) scale(0.9);
+  }
+}
+
+@keyframes orb-drift-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-100px, 80px) scale(1.2);
+  }
+}
+
+@keyframes orb-drift-3 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  40% {
+    transform: translate(90px, 50px) scale(0.85);
+  }
+}
+
+/* ================================
+   DARK THEME (DEFAULT)
+================================ */
+
 :root {
-  /* Default: Dark Theme */
+  color-scheme: dark;
+
   --bg-primary: #030712;
   --bg-secondary: #0b1120;
   --bg-tertiary: #111b2d;
+
   --text-primary: #f9fafb;
   --text-secondary: #9ca3af;
-  --accent-start: #6366f1; /* default start */
-  --accent-end: #8b5cf6;   /* default end */
-  --accent: #6366f1;       /* dynamic fallback */
+
+  --accent-start: #6366f1;
+  --accent-end: #8b5cf6;
+  --accent: #6366f1;
   --accent-hover: #4f46e5;
+
   --accent-muted: rgba(99, 102, 241, 0.1);
   --border-color: #1f2937;
   --glow-color: rgba(99, 102, 241, 0.2);
-  
-  /* Spotlight default coordinates */
+
   --mouse-x: 50vw;
   --mouse-y: 50vh;
 }
 
+/* ================================
+   LIGHT THEME
+================================ */
+
 :root.light {
-  /* Light Theme */
+  color-scheme: light;
+
   --bg-primary: #f8fafc;
   --bg-secondary: #ffffff;
   --bg-tertiary: #f1f5f9;
+
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --accent-start: #db2777; /* default light start */
-  --accent-end: #f43f5e;   /* default light end */
+
+  --accent-start: #db2777;
+  --accent-end: #f43f5e;
   --accent: #db2777;
   --accent-hover: #be185d;
+
   --accent-muted: rgba(219, 39, 119, 0.1);
   --border-color: #e2e8f0;
   --glow-color: rgba(219, 39, 119, 0.08);
 }
 
-/* Dynamic text selection highlight matching active theme accent */
-::selection {
-  background-color: var(--accent-start);
-  color: #ffffff;
-}
-::-moz-selection {
-  background-color: var(--accent-start);
-  color: #ffffff;
+/* ================================
+   GLOBAL STYLES
+================================ */
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Inter', sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+
   overflow-x: hidden;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
 }
 
-/* Custom Scrollbar */
+/* ================================
+   TEXT SELECTION
+================================ */
+
+::selection {
+  background-color: var(--accent-start);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: var(--accent-start);
+  color: #ffffff;
+}
+
+/* ================================
+   CUSTOM SCROLLBAR
+================================ */
+
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -121,44 +162,120 @@ body {
   background: var(--accent);
 }
 
-/* Glassmorphism Classes */
+/* ================================
+   GLASSMORPHISM
+================================ */
+
 .glass {
-  background: color-mix(in srgb, var(--bg-secondary) 75%, transparent);
+  background: color-mix(in srgb,
+      var(--bg-secondary) 75%,
+      transparent);
+
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* Gradient Accent Helpers */
+/* ================================
+   LUXURY CARD
+================================ */
+
+.luxury-card {
+  background: color-mix(in srgb,
+      var(--bg-tertiary) 75%,
+      transparent);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid color-mix(in srgb,
+      var(--border-color) 70%,
+      transparent);
+
+  box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.05);
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.luxury-card:hover {
+  background: color-mix(in srgb,
+      var(--bg-tertiary) 92%,
+      transparent);
+
+  border-color: color-mix(in srgb,
+      var(--text-secondary) 45%,
+      var(--accent-start) 35%);
+
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.12);
+}
+
+.skill-card:hover {
+  border-color: color-mix(in srgb,
+      var(--skill-color, var(--accent-start)) 60%,
+      var(--text-primary) 15%);
+}
+
+/* ================================
+   GRADIENT ACCENT
+================================ */
+
 .bg-gradient-accent {
-  background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  background: linear-gradient(135deg,
+      var(--accent-start),
+      var(--accent-end));
 }
 
 .text-gradient-accent {
-  background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+  background: linear-gradient(135deg,
+      var(--accent-start),
+      var(--accent-end));
+
+  background-clip: text;
   -webkit-background-clip: text;
+
+  color: transparent;
   -webkit-text-fill-color: transparent;
+
   display: inline-block;
 }
 
-/* Animated Background Gradients */
+/* ================================
+   BACKGROUND GRID
+================================ */
+
 .bg-grid-pattern {
   background-size: 50px 50px;
-  background-image: 
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+
+  background-image:
+    linear-gradient(to right,
+      rgba(148, 163, 184, 0.05) 1px,
+      transparent 1px),
+    linear-gradient(to bottom,
+      rgba(148, 163, 184, 0.05) 1px,
+      transparent 1px);
 }
 
 .light .bg-grid-pattern {
-  background-image: 
-    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right,
+      rgba(15, 23, 42, 0.03) 1px,
+      transparent 1px),
+    linear-gradient(to bottom,
+      rgba(15, 23, 42, 0.03) 1px,
+      transparent 1px);
 }
 
-/* Hide default cursor on desktop when custom cursor is active */
+/* ================================
+   CUSTOM CURSOR
+================================ */
+
 @media (min-width: 768px) {
+
   body.custom-cursor-active,
   body.custom-cursor-active * {
     cursor: none !important;
   }
 }
-
