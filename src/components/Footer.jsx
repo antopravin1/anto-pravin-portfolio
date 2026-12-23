@@ -166,7 +166,7 @@ export default function Footer() {
           {/* Column 1: Brand details & Live Clock Widget */}
           <div className="md:col-span-4 space-y-5">
             <div className="flex items-center gap-2 font-display font-extrabold text-xl tracking-wider text-accent-start">
-              <span>ANTONY<span className="text-gradient-accent ml-0.5">.dev</span></span>
+              <span>ANTO PRAVIN<span className="text-gradient-accent ml-0.5">.dev</span></span>
             </div>
             <p className="text-sm text-text-secondary leading-relaxed max-w-xs">
               Crafting scalable enterprise web and cross-platform mobile applications with Vue.js, Ionic, Node.js, MongoDB, Python, and Django.
@@ -281,13 +281,13 @@ export default function Footer() {
         {/* Large Decorative Signature Background Text */}
         <div className="absolute bottom-16 left-1/2 -translate-x-1/2 pointer-events-none select-none overflow-hidden w-full text-center opacity-[0.03] dark:opacity-[0.02]">
           <span className="font-display font-black text-[15vw] leading-none tracking-tighter text-transparent" style={{ WebkitTextStroke: '1.5px var(--text-primary)' }}>
-            ANTONY
+            ANTO PRAVIN
           </span>
         </div>
 
         {/* Base Copyright and legal links */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-secondary text-center relative z-10">
-          <p>© {new Date().getFullYear()} Antony.dev. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Anto Pravin.dev. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <span className="text-[10px] px-2 py-0.5 rounded bg-bg-tertiary/80 border border-border-custom">v2.0.4</span>
             <span className="text-text-secondary/40">•</span>

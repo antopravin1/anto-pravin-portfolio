@@ -14,7 +14,7 @@ export default function Contact() {
     if (!formData.name.trim()) {
       tempErrors.name = 'Please enter your name.';
     }
-    
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim()) {
       tempErrors.email = 'Please enter your email.';
@@ -51,7 +51,7 @@ export default function Contact() {
 
     setIsSubmitting(true);
     setErrors({});
-    
+
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -61,7 +61,7 @@ export default function Contact() {
         },
         body: JSON.stringify({
           // Get your free key from https://web3forms.com/ and replace this placeholder
-          access_key: "YOUR_ACCESS_KEY_HERE", 
+          access_key: "YOUR_ACCESS_KEY_HERE",
           name: formData.name,
           email: formData.email,
           subject: formData.subject,
@@ -92,7 +92,7 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.2 }}
@@ -101,14 +101,14 @@ export default function Contact() {
           >
             Get In Touch
           </motion.h2>
-          <motion.div 
+          <motion.div
             initial={{ width: 0 }}
             whileInView={{ width: '80px' }}
             viewport={{ once: false, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="h-1 bg-gradient-accent mx-auto mt-4 rounded-full"
           />
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false, amount: 0.2 }}
@@ -122,7 +122,7 @@ export default function Contact() {
         {/* Content Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start max-w-6xl mx-auto">
           {/* Info Details Column */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false, amount: 0.15 }}
@@ -151,9 +151,9 @@ export default function Contact() {
                 const CardTag = item.href ? motion.a : motion.div;
                 const linkProps = item.href
                   ? {
-                      href: item.href,
-                      ...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
-                    }
+                    href: item.href,
+                    ...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
+                  }
                   : {};
 
                 return (
@@ -175,11 +175,10 @@ export default function Contact() {
                         {item.title}
                       </h4>
                       <p
-                        className={`text-sm sm:text-base font-bold truncate transition-colors duration-250 mt-0.5 ${
-                          item.accentText
+                        className={`text-sm sm:text-base font-bold truncate transition-colors duration-250 mt-0.5 ${item.accentText
                             ? 'text-accent-start'
                             : 'text-text-primary group-hover:text-accent-start'
-                        }`}
+                          }`}
                       >
                         {item.detail}
                       </p>
@@ -191,7 +190,7 @@ export default function Contact() {
           </motion.div>
 
           {/* Form Fields Column */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: false, amount: 0.15 }}
@@ -210,9 +209,8 @@ export default function Contact() {
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
-                    className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${
-                      errors.name ? 'border-red-500' : 'border-border-custom'
-                    }`}
+                    className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${errors.name ? 'border-red-500' : 'border-border-custom'
+                      }`}
                     placeholder="John Doe"
                     disabled={isSubmitting || submitSuccess}
                   />
@@ -233,9 +231,8 @@ export default function Contact() {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${
-                      errors.email ? 'border-red-500' : 'border-border-custom'
-                    }`}
+                    className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${errors.email ? 'border-red-500' : 'border-border-custom'
+                      }`}
                     placeholder="john@example.com"
                     disabled={isSubmitting || submitSuccess}
                   />
@@ -257,9 +254,8 @@ export default function Contact() {
                   name="subject"
                   value={formData.subject}
                   onChange={handleInputChange}
-                  className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${
-                    errors.subject ? 'border-red-500' : 'border-border-custom'
-                  }`}
+                  className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${errors.subject ? 'border-red-500' : 'border-border-custom'
+                    }`}
                   placeholder="Project inquiry / Collaboration"
                   disabled={isSubmitting || submitSuccess}
                 />
@@ -280,10 +276,9 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleInputChange}
                   rows="4"
-                  className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 resize-none ${
-                    errors.message ? 'border-red-500' : 'border-border-custom'
-                  }`}
-                  placeholder="Hi Antony, I'd like to collaborate with you on..."
+                  className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 resize-none ${errors.message ? 'border-red-500' : 'border-border-custom'
+                    }`}
+                  placeholder="Hi Antony Pravin, I'd like to collaborate with you on..."
                   disabled={isSubmitting || submitSuccess}
                 />
                 {errors.message && (
