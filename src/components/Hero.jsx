@@ -13,10 +13,12 @@ import {
   FastApiIcon,
   FigmaIcon
 } from './BrandIcons';
-import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useTransform, useReducedMotion } from 'framer-motion';
 import profileImg from '../assets/profile.jpg';
 
-export default function Hero() {
+export default function Hero({ isRevealed = true }) {
+  const prefersReducedMotion = useReducedMotion();
+  const revealEase = [0.22, 1, 0.36, 1];
   const roles = ["Full-Stack Developer", "Vue.js & Ionic Engineer", "Python & Django Developer", "Enterprise UI Builder"];
   const [roleIndex, setRoleIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
@@ -87,19 +89,20 @@ export default function Hero() {
         {/* Profile/Introduction Text */}
         <div className="lg:col-span-7 flex flex-col justify-center text-left space-y-6">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.65, delay: isRevealed ? 0.1 : 0, ease: revealEase }}
+            className="will-change-transform"
           >
-            <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent bg-accent-muted border border-accent/20 rounded-full mb-3">
+            <span className="inline-block px-3 py-1 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-accent bg-accent-muted border border-accent/20 rounded-full mb-3">
               Available for Freelance & Full-Time Roles
             </span>
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-text-primary tracking-tight leading-tight">
-              Hi, I'm <span className="text-gradient-accent drop-shadow-[0_0_15px_var(--glow-color)]">Antony Pravin Kumar</span>
+            <h1 className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl text-text-primary tracking-tight leading-[1.15]">
+              Hi, I'm <span className="text-gradient-accent drop-shadow-[0_0_15px_var(--glow-color)]">Antony Pravin Kumar . A</span>
             </h1>
 
-            <h2 className="font-display font-bold text-2xl sm:text-3xl text-text-secondary h-12 mt-2 flex items-center">
-              I build web things as a&nbsp;
+            <h2 className="font-display font-bold text-xl sm:text-2xl md:text-3xl text-text-secondary min-h-[3.5rem] sm:min-h-[2.75rem] mt-3 leading-snug">
+              <span>I build web things as a </span>
               <span className="text-text-primary border-r-2 border-accent-start pr-1 animate-pulse">
                 {currentText}
               </span>
@@ -107,20 +110,20 @@ export default function Hero() {
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="text-text-secondary text-base sm:text-lg max-w-xl leading-relaxed"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.65, delay: isRevealed ? 0.25 : 0, ease: revealEase }}
+            className="text-text-secondary text-base sm:text-lg max-w-xl leading-relaxed will-change-transform"
           >
             Specializing in building scalable enterprise web & cross-platform mobile applications with Vue.js, Ionic, Node.js, MongoDB, Python, Django, and FastAPI. Welcome to my digital workspace.
           </motion.p>
 
           {/* Action Call buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap items-center gap-4 pt-2"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.65, delay: isRevealed ? 0.4 : 0, ease: revealEase }}
+            className="flex flex-wrap items-center gap-4 pt-2 will-change-transform"
           >
             <button
               onClick={() => scrollToSection('projects')}
@@ -139,17 +142,17 @@ export default function Hero() {
 
           {/* Social connections */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="flex flex-wrap items-center gap-3 pt-4 border-t border-border-custom max-w-md"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={isRevealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.65, delay: isRevealed ? 0.4 : 0, ease: revealEase }}
+            className="flex flex-wrap items-center gap-3 pt-4 border-t border-border-custom max-w-md will-change-transform"
           >
             <span className="text-xs font-semibold text-text-secondary uppercase tracking-widest shrink-0">Connect:</span>
             {[
-              { icon: Github, href: "https://github.com/antopravin1", label: "GitHub", brandClass: "text-text-primary border-text-primary/25 hover:bg-text-primary/10 hover:border-text-primary hover:shadow-[0_0_10px_rgba(148,163,184,0.25)]" },
-              { icon: Linkedin, href: "https://www.linkedin.com/in/antony-pravin/", label: "LinkedIn", brandClass: "text-[#0077b5] border-[#0077b5]/25 hover:bg-[#0077b5]/10 hover:border-[#0077b5] hover:shadow-[0_0_10px_rgba(0,119,181,0.3)]" },
-              { icon: Whatsapp, href: "https://wa.me/918675009009", label: "WhatsApp", brandClass: "text-[#25d366] border-[#25d366]/25 hover:bg-[#25d366]/10 hover:border-[#25d366] hover:shadow-[0_0_10px_rgba(37,211,102,0.3)]" },
-              { icon: Mail, href: "mailto:antopravin1@gmail.com", label: "Email", brandClass: "text-[#ea4335] border-[#ea4335]/25 hover:bg-[#ea4335]/10 hover:border-[#ea4335] hover:shadow-[0_0_10px_rgba(234,67,53,0.3)]" },
+              { icon: Github, href: "https://github.com/antopravin1", label: "GitHub", brandClass: "text-text-primary border-text-primary/25 hover:bg-text-primary/10 hover:border-text-primary hover:shadow-[0_0_10px_rgba(148,163,184,0.25)]", tooltipClass: "bg-text-primary text-bg-primary shadow-slate-500/20" },
+              { icon: Linkedin, href: "https://www.linkedin.com/in/antony-pravin/", label: "LinkedIn", brandClass: "text-[#0077b5] border-[#0077b5]/25 hover:bg-[#0077b5]/10 hover:border-[#0077b5] hover:shadow-[0_0_10px_rgba(0,119,181,0.3)]", tooltipClass: "bg-[#0077b5] text-white shadow-[#0077b5]/30" },
+              { icon: Whatsapp, href: "https://wa.me/918675009009", label: "WhatsApp", brandClass: "text-[#25d366] border-[#25d366]/25 hover:bg-[#25d366]/10 hover:border-[#25d366] hover:shadow-[0_0_10px_rgba(37,211,102,0.3)]", tooltipClass: "bg-[#25d366] text-white shadow-[#25d366]/30" },
+              { icon: Mail, href: "mailto:antopravin1@gmail.com", label: "Email", brandClass: "text-[#ea4335] border-[#ea4335]/25 hover:bg-[#ea4335]/10 hover:border-[#ea4335] hover:shadow-[0_0_10px_rgba(234,67,53,0.3)]", tooltipClass: "bg-[#ea4335] text-white shadow-[#ea4335]/30" },
             ].map((social, index) => {
               const Icon = social.icon;
               return (
@@ -158,10 +161,13 @@ export default function Hero() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`p-2 bg-bg-tertiary border rounded-lg transition-all duration-300 hover:-translate-y-0.5 ${social.brandClass}`}
+                  className={`group/icon relative p-2 bg-bg-tertiary border rounded-lg transition-all duration-300 hover:-translate-y-0.5 ${social.brandClass}`}
                   aria-label={social.label}
                 >
                   <Icon className="w-4 h-4" />
+                  <span className={`pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 text-[10px] font-bold tracking-wide rounded-md opacity-0 scale-90 translate-y-1 group-hover/icon:opacity-100 group-hover/icon:scale-100 group-hover/icon:translate-y-0 transition-all duration-200 whitespace-nowrap shadow-lg z-20 ${social.tooltipClass}`}>
+                    {social.label}
+                  </span>
                 </a>
               );
             })}
@@ -171,10 +177,10 @@ export default function Hero() {
         {/* Luxury Square Profile Card with Cloud-Floating Skill Logos */}
         <div className="lg:col-span-5 flex justify-center items-center py-10 sm:py-12">
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7 }}
-            className="relative flex items-center justify-center w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] select-none group"
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
+            animate={isRevealed ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.7, delay: isRevealed ? 0.2 : 0, ease: revealEase }}
+            className="relative flex items-center justify-center w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] select-none group will-change-transform"
           >
             {/* Soft Ambient Luxury Glow Behind Profile */}
             <div className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-3xl bg-gradient-to-tr from-accent-start/20 via-transparent to-accent-end/20 blur-3xl opacity-70 pointer-events-none" />

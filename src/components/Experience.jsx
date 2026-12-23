@@ -97,7 +97,7 @@ export default function Experience() {
               </h3>
             </div>
             
-            <div className="relative border-l border-border-custom pl-5 sm:pl-6 space-y-6">
+            <div className="relative border-l border-border-custom ml-3 sm:ml-4 pl-6 sm:pl-7 space-y-6">
               {/* Vertical Glowing Line */}
               <div className="absolute top-0 bottom-0 left-0 w-[1px] bg-gradient-to-b from-accent-start via-accent-end to-transparent" />
               
@@ -113,7 +113,7 @@ export default function Experience() {
                     className="relative text-left animate-gpu"
                   >
                     {/* Node Icon */}
-                    <span className="absolute -left-[35px] sm:-left-[39px] top-1 flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-bg-secondary border-2 border-accent-start text-accent-start shadow-md shadow-accent/20 z-10">
+                    <span className="absolute -left-[36px] sm:-left-[42px] top-1 flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-bg-secondary border-2 border-accent-start text-accent-start shadow-md shadow-accent/20 z-10">
                       <Briefcase className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     </span>
                     
@@ -159,7 +159,7 @@ export default function Experience() {
               </h3>
             </div>
             
-            <div className="relative border-l border-border-custom pl-5 sm:pl-6 space-y-6">
+            <div className="relative border-l border-border-custom ml-3 sm:ml-4 pl-6 sm:pl-7 space-y-6">
               {/* Vertical Glowing Line */}
               <div className="absolute top-0 bottom-0 left-0 w-[1px] bg-gradient-to-b from-accent-start via-accent-end to-transparent" />
               
@@ -175,7 +175,7 @@ export default function Experience() {
                     className="relative text-left animate-gpu"
                   >
                     {/* Node Icon */}
-                    <span className="absolute -left-[35px] sm:-left-[39px] top-1 flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-bg-secondary border-2 border-accent-start text-accent-start shadow-md shadow-accent/20 z-10">
+                    <span className="absolute -left-[36px] sm:-left-[42px] top-1 flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-bg-secondary border-2 border-accent-start text-accent-start shadow-md shadow-accent/20 z-10">
                       <GraduationCap className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     </span>
                     
@@ -221,7 +221,7 @@ export default function Experience() {
               </h3>
             </div>
             
-            <div className="relative border-l border-border-custom pl-5 sm:pl-6 space-y-6">
+            <div className="relative border-l border-border-custom ml-3 sm:ml-4 pl-6 sm:pl-7 space-y-6">
               {/* Vertical Glowing Line */}
               <div className="absolute top-0 bottom-0 left-0 w-[1px] bg-gradient-to-b from-accent-start via-accent-end to-transparent" />
               
@@ -237,7 +237,7 @@ export default function Experience() {
                     className="relative text-left animate-gpu"
                   >
                     {/* Node Icon */}
-                    <span className="absolute -left-[35px] sm:-left-[39px] top-1 flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-bg-secondary border-2 border-accent-start text-accent-start shadow-md shadow-accent/20 z-10">
+                    <span className="absolute -left-[36px] sm:-left-[42px] top-1 flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-bg-secondary border-2 border-accent-start text-accent-start shadow-md shadow-accent/20 z-10">
                       <Award className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                     </span>
                     

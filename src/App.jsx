@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -9,6 +10,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import SettingsPanel from './components/SettingsPanel';
 import CustomCursor from './components/CustomCursor';
+import Preloader from './components/Preloader';
 
 // Utility helper to convert hex colors to rgb values
 function hexToRgb(hex) {
@@ -51,20 +53,102 @@ function adjustBrightness(hex, percent) {
   return `#${rHex}${gHex}${bHex}`;
 }
 
+// Compute WCAG relative luminance of a hex color (0 = black, 1 = white)
+function getLuminance(hex) {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return 0;
+  const [r, g, b] = [rgb.r, rgb.g, rgb.b].map((v) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+// Mix hex color toward white (amount 0..1) for crisp dark-mode readability
+function mixWithWhite(hex, amount) {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return hex;
+  const r = Math.round(rgb.r + (255 - rgb.r) * amount);
+  const g = Math.round(rgb.g + (255 - rgb.g) * amount);
+  const b = Math.round(rgb.b + (255 - rgb.b) * amount);
+  return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
+}
+
+// Pick a high-contrast accent color for text, icons, and active states
+function getReadableAccent(startHex, endHex, isLight) {
+  const startLum = getLuminance(startHex);
+  const endLum = getLuminance(endHex);
+
+  if (isLight) {
+    // Prefer darker/richer color on light backgrounds
+    return startLum <= endLum ? startHex : endHex;
+  }
+
+  // On dark backgrounds, pick the brighter of start/end and ensure enough luminance
+  let candidate = endLum > startLum ? endHex : startHex;
+  let lum = Math.max(startLum, endLum);
+  if (lum < 0.24) {
+    // Lighten proportionally until readable on #0b1120 / #111b2d
+    const boost = Math.min(0.65, (0.28 - lum) * 2.1);
+    candidate = mixWithWhite(candidate, boost);
+  }
+  return candidate;
+}
+
 export default function App() {
   const [appearance, setAppearance] = useState(() => {
     const saved = localStorage.getItem('portfolio-appearance');
-    if (saved) return saved;
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    return prefersDark ? 'dark' : 'light';
+    return saved || 'light';
   });
 
   const [accentColor, setAccentColor] = useState(() => {
     const saved = localStorage.getItem('portfolio-accent-gradient');
-    return saved ? JSON.parse(saved) : { start: '#6366f1', end: '#8b5cf6' };
+    return saved ? JSON.parse(saved) : { start: '#0f172a', end: '#2563eb' };
   });
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isPreloaderMounted, setIsPreloaderMounted] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return false;
+    }
+    return true;
+  });
+  const [isPreloaderExiting, setIsPreloaderExiting] = useState(false);
+  const [isRevealed, setIsRevealed] = useState(() => !isPreloaderMounted);
+
+  // Always start at top on refresh and orchestrate smooth overlapping handoff
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    if (!isPreloaderMounted) {
+      setIsRevealed(true);
+      return;
+    }
+
+    const exitTimer = setTimeout(() => {
+      window.scrollTo(0, 0);
+      setIsPreloaderExiting(true);
+    }, 1650);
+
+    // Overlap main entrance by ~200ms as preloader starts fading out
+    const revealTimer = setTimeout(() => {
+      setIsRevealed(true);
+    }, 1850);
+
+    // Unmount preloader cleanly after 700ms fade-out completes
+    const unmountTimer = setTimeout(() => {
+      setIsPreloaderMounted(false);
+    }, 2380);
+
+    return () => {
+      clearTimeout(exitTimer);
+      clearTimeout(revealTimer);
+      clearTimeout(unmountTimer);
+    };
+  }, []);
 
   const [mouseEffect, setMouseEffect] = useState(() => {
     const saved = localStorage.getItem('portfolio-mouse-effect');
@@ -84,21 +168,30 @@ export default function App() {
       root.classList.add('light');
     }
 
+    const isLight = appearance === 'light';
+    const readableAccent = getReadableAccent(accentColor.start, accentColor.end, isLight);
+
     // Set primary gradient start & end custom properties
     root.style.setProperty('--accent-start', accentColor.start);
     root.style.setProperty('--accent-end', accentColor.end);
-    
-    // Dynamic single fallback and details adjustments
-    root.style.setProperty('--accent', accentColor.start);
-    
-    const hoverColor = adjustBrightness(accentColor.start, -15);
+
+    // High-contrast readable accent for text, icons, and active indicators
+    root.style.setProperty('--accent-readable', readableAccent);
+    root.style.setProperty('--accent', readableAccent);
+
+    // High-contrast gradient stops for text-gradient-accent (prevents dark fade-out in dark mode)
+    const textGradStart = isLight ? accentColor.start : mixWithWhite(readableAccent, 0.25);
+    const textGradEnd = isLight ? accentColor.end : (getLuminance(accentColor.end) >= 0.22 ? accentColor.end : readableAccent);
+    root.style.setProperty('--accent-text-start', textGradStart);
+    root.style.setProperty('--accent-text-end', textGradEnd);
+
+    const hoverColor = adjustBrightness(readableAccent, -15);
     root.style.setProperty('--accent-hover', hoverColor);
 
-    const rgb = hexToRgb(accentColor.start);
+    const rgb = hexToRgb(readableAccent);
     if (rgb) {
-      const isLight = appearance === 'light';
-      root.style.setProperty('--accent-muted', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${isLight ? '0.22' : '0.15'})`);
-      root.style.setProperty('--glow-color', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${isLight ? '0.25' : '0.3'})`);
+      root.style.setProperty('--accent-muted', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${isLight ? '0.16' : '0.18'})`);
+      root.style.setProperty('--glow-color', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${isLight ? '0.25' : '0.32'})`);
     }
 
     localStorage.setItem('portfolio-appearance', appearance);
@@ -126,6 +219,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-text-primary bg-bg-primary font-sans transition-colors duration-300 select-text relative">
+      {isPreloaderMounted && <Preloader isExiting={isPreloaderExiting} />}
       
       {/* Premium Multi-Layer Interactive Background */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -172,17 +266,17 @@ export default function App() {
       
       <CustomCursor cursorStyle={mouseEffect} />
 
-      <Navbar setIsSettingsOpen={setIsSettingsOpen} />
-      
+      <Navbar setIsSettingsOpen={setIsSettingsOpen} isRevealed={isRevealed} />
+
       <main className="relative z-20">
-        <Hero />
+        <Hero isRevealed={isRevealed} />
         <About />
         <Skills />
         <Experience />
         <Projects />
         <Contact />
       </main>
-      
+
       <Footer />
 
       {/* Dynamic Settings Sidebar overlay Panel */}

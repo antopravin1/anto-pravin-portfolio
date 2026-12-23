@@ -127,10 +127,7 @@ export default function SettingsPanel({
   };
 
   const resetToDefaults = () => {
-    const defaultColor = appearance === 'light'
-      ? { start: '#db2777', end: '#f43f5e' }
-      : { start: '#6366f1', end: '#8b5cf6' };
-    setAccentColor(defaultColor);
+    setAccentColor({ start: '#0f172a', end: '#2563eb' });
   };
 
   return (

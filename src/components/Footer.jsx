@@ -218,10 +218,10 @@ export default function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-widest text-text-primary">Social Networks</h4>
             <div className="flex flex-wrap gap-2.5 max-w-[240px]">
               {[
-                { icon: Github, href: "https://github.com/antopravin1", label: "GitHub", brandClass: "text-text-primary border-text-primary/25 hover:bg-text-primary/10 hover:border-text-primary hover:shadow-[0_0_10px_rgba(148,163,184,0.25)]" },
-                { icon: Linkedin, href: "https://www.linkedin.com/in/antony-pravin/", label: "LinkedIn", brandClass: "text-[#0077b5] border-[#0077b5]/25 hover:bg-[#0077b5]/10 hover:border-[#0077b5] hover:shadow-[0_0_10px_rgba(0,119,181,0.3)]" },
-                { icon: Whatsapp, href: "https://wa.me/918675009009", label: "WhatsApp", brandClass: "text-[#25d366] border-[#25d366]/25 hover:bg-[#25d366]/10 hover:border-[#25d366] hover:shadow-[0_0_10px_rgba(37,211,102,0.3)]" },
-                { icon: Mail, href: "mailto:antopravin1@gmail.com", label: "Email", brandClass: "text-[#ea4335] border-[#ea4335]/25 hover:bg-[#ea4335]/10 hover:border-[#ea4335] hover:shadow-[0_0_10px_rgba(234,67,53,0.3)]" }
+                { icon: Github, href: "https://github.com/antopravin1", label: "GitHub", brandClass: "text-text-primary border-text-primary/25 hover:bg-text-primary/10 hover:border-text-primary hover:shadow-[0_0_10px_rgba(148,163,184,0.25)]", tooltipClass: "bg-text-primary text-bg-primary shadow-slate-500/20" },
+                { icon: Linkedin, href: "https://www.linkedin.com/in/antony-pravin/", label: "LinkedIn", brandClass: "text-[#0077b5] border-[#0077b5]/25 hover:bg-[#0077b5]/10 hover:border-[#0077b5] hover:shadow-[0_0_10px_rgba(0,119,181,0.3)]", tooltipClass: "bg-[#0077b5] text-white shadow-[#0077b5]/30" },
+                { icon: Whatsapp, href: "https://wa.me/918675009009", label: "WhatsApp", brandClass: "text-[#25d366] border-[#25d366]/25 hover:bg-[#25d366]/10 hover:border-[#25d366] hover:shadow-[0_0_10px_rgba(37,211,102,0.3)]", tooltipClass: "bg-[#25d366] text-white shadow-[#25d366]/30" },
+                { icon: Mail, href: "mailto:antopravin1@gmail.com", label: "Email", brandClass: "text-[#ea4335] border-[#ea4335]/25 hover:bg-[#ea4335]/10 hover:border-[#ea4335] hover:shadow-[0_0_10px_rgba(234,67,53,0.3)]", tooltipClass: "bg-[#ea4335] text-white shadow-[#ea4335]/30" }
               ].map((social, idx) => {
                 const Icon = social.icon;
                 return (
@@ -235,7 +235,7 @@ export default function Footer() {
                   >
                     <Icon className="w-4 h-4" />
                     {/* Tooltip */}
-                    <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-text-primary text-bg-primary text-[10px] font-bold tracking-wide rounded opacity-0 scale-90 group-hover/icon:opacity-100 group-hover/icon:scale-100 transition-all duration-200 whitespace-nowrap shadow-md z-20">
+                    <span className={`pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1 text-[10px] font-bold tracking-wide rounded-md opacity-0 scale-90 translate-y-1 group-hover/icon:opacity-100 group-hover/icon:scale-100 group-hover/icon:translate-y-0 transition-all duration-200 whitespace-nowrap shadow-lg z-20 ${social.tooltipClass}`}>
                       {social.label}
                     </span>
                   </a>

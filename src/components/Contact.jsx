@@ -141,7 +141,7 @@ export default function Contact() {
             {/* Quick Contacts */}
             <div className="space-y-3.5">
               {[
-                { icon: Mail, title: 'Email', detail: 'antopravin1@gmail.com', href: 'mailto:antopravin1@gmail.com', external: false, accentText: true },
+                { icon: Mail, title: 'Email', detail: 'antopravin1@gmail.com', href: 'mailto:antopravin1@gmail.com', external: false },
                 { icon: Phone, title: 'Phone', detail: '+91-867-500-9009', href: 'tel:+918675009009', external: false },
                 { icon: Linkedin, title: 'LinkedIn', detail: 'linkedin.com/in/antony-pravin', href: 'https://www.linkedin.com/in/antony-pravin/', external: true },
                 { icon: Github, title: 'GitHub', detail: 'github.com/antopravin1', href: 'https://github.com/antopravin1', external: true },
@@ -167,7 +167,7 @@ export default function Contact() {
                     whileHover={{ y: -3, x: 4 }}
                     className={`group flex gap-4 p-4 sm:p-4.5 luxury-card rounded-2xl items-center ${item.href ? 'cursor-pointer' : 'cursor-default'}`}
                   >
-                    <div className="w-11 h-11 rounded-xl bg-accent-muted/80 text-accent flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105 group-hover:bg-accent-start group-hover:text-white group-hover:shadow-md group-hover:shadow-accent/20">
+                    <div className="w-11 h-11 rounded-xl bg-accent-muted/70 text-accent-start border border-accent-start/10 shadow-xs flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-105 group-hover:bg-accent-start group-hover:text-white group-hover:shadow-md group-hover:shadow-accent/20">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
@@ -187,6 +187,14 @@ export default function Contact() {
                 );
               })}
             </div>
+
+            {/* Subtle Quote */}
+            <div className="pt-2">
+              <p className="text-sm italic text-text-secondary/80">
+                "Building the future of the web, one component at a time."
+              </p>
+              <div className="w-12 h-0.5 bg-border-custom rounded-full mt-3" />
+            </div>
           </motion.div>
 
           {/* Form Fields Column */}
@@ -196,22 +204,25 @@ export default function Contact() {
             viewport={{ once: false, amount: 0.15 }}
             whileHover={{ y: -3 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 luxury-card rounded-2xl p-6 sm:p-8 relative"
+            className="lg:col-span-7 luxury-card rounded-3xl p-6 sm:p-8 lg:p-10 relative"
           >
+            <h3 className="font-display font-bold text-xl sm:text-2xl text-text-primary mb-6 text-left">
+              Message Me
+            </h3>
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Name */}
                 <div className="text-left">
-                  <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Name</label>
+                  <label htmlFor="name" className="block text-[11px] font-bold uppercase tracking-wider text-text-secondary/80 mb-2">Your Name</label>
                   <input
                     type="text"
                     id="name"
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
-                    className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${errors.name ? 'border-red-500' : 'border-border-custom'
+                    className={`w-full bg-bg-tertiary/80 border rounded-xl px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/60 focus:bg-bg-secondary transition-all duration-250 ${errors.name ? 'border-red-500' : 'border-transparent'
                       }`}
-                    placeholder="John Doe"
+                    placeholder="Full Name"
                     disabled={isSubmitting || submitSuccess}
                   />
                   {errors.name && (
@@ -224,16 +235,16 @@ export default function Contact() {
 
                 {/* Email */}
                 <div className="text-left">
-                  <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Email Address</label>
+                  <label htmlFor="email" className="block text-[11px] font-bold uppercase tracking-wider text-text-secondary/80 mb-2">Email Address</label>
                   <input
                     type="email"
                     id="email"
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${errors.email ? 'border-red-500' : 'border-border-custom'
+                    className={`w-full bg-bg-tertiary/80 border rounded-xl px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/60 focus:bg-bg-secondary transition-all duration-250 ${errors.email ? 'border-red-500' : 'border-transparent'
                       }`}
-                    placeholder="john@example.com"
+                    placeholder="email@example.com"
                     disabled={isSubmitting || submitSuccess}
                   />
                   {errors.email && (
@@ -247,14 +258,14 @@ export default function Contact() {
 
               {/* Subject */}
               <div className="text-left">
-                <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Subject</label>
+                <label htmlFor="subject" className="block text-[11px] font-bold uppercase tracking-wider text-text-secondary/80 mb-2">Subject</label>
                 <input
                   type="text"
                   id="subject"
                   name="subject"
                   value={formData.subject}
                   onChange={handleInputChange}
-                  className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 ${errors.subject ? 'border-red-500' : 'border-border-custom'
+                  className={`w-full bg-bg-tertiary/80 border rounded-xl px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/60 focus:bg-bg-secondary transition-all duration-250 ${errors.subject ? 'border-red-500' : 'border-transparent'
                     }`}
                   placeholder="Project inquiry / Collaboration"
                   disabled={isSubmitting || submitSuccess}
@@ -269,16 +280,16 @@ export default function Contact() {
 
               {/* Message */}
               <div className="text-left">
-                <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wider text-text-secondary mb-2">Message</label>
+                <label htmlFor="message" className="block text-[11px] font-bold uppercase tracking-wider text-text-secondary/80 mb-2">Message</label>
                 <textarea
                   id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleInputChange}
                   rows="4"
-                  className={`w-full bg-bg-primary border rounded-lg px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/80 transition-colors duration-250 resize-none ${errors.message ? 'border-red-500' : 'border-border-custom'
+                  className={`w-full bg-bg-tertiary/80 border rounded-xl px-4 py-3 text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent-start/60 focus:bg-bg-secondary transition-all duration-250 resize-none ${errors.message ? 'border-red-500' : 'border-transparent'
                     }`}
-                  placeholder="Hi Antony Pravin, I'd like to collaborate with you on..."
+                  placeholder="Tell me about your project..."
                   disabled={isSubmitting || submitSuccess}
                 />
                 {errors.message && (
@@ -290,7 +301,7 @@ export default function Contact() {
               </div>
 
               {errors.submit && (
-                <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-500 rounded-lg text-xs font-semibold flex items-center gap-2 text-left">
+                <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-500 rounded-xl text-xs font-semibold flex items-center gap-2 text-left">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{errors.submit}</span>
                 </div>
@@ -300,7 +311,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting || submitSuccess}
-                className="w-full py-3 bg-gradient-accent hover:brightness-110 text-white text-sm font-semibold rounded-lg shadow-md shadow-accent/15 hover:shadow-accent/25 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-gradient-accent hover:brightness-110 text-white text-sm font-semibold rounded-xl shadow-md shadow-accent/20 hover:shadow-accent/30 transition-all duration-300 cursor-pointer flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>
@@ -312,8 +323,8 @@ export default function Contact() {
                   </>
                 ) : (
                   <>
+                    <span>Send Inquiry</span>
                     <Send className="w-4 h-4" />
-                    <span>Send Message</span>
                   </>
                 )}
               </button>
