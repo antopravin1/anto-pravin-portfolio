@@ -72,19 +72,18 @@ export default function Navbar({ setIsSettingsOpen }) {
   };
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-      scrolled 
-        ? 'bg-bg-secondary/80 backdrop-blur-md border-b border-border-custom py-3 shadow-lg' 
+    <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${scrolled
+        ? 'bg-bg-secondary/80 backdrop-blur-md border-b border-border-custom py-3 shadow-lg'
         : 'bg-transparent py-5'
-    }`}>
+      }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
-        <div 
-          onClick={() => handleLinkClick('home')} 
+        <div
+          onClick={() => handleLinkClick('home')}
           className="flex items-center gap-2 cursor-pointer font-display font-extrabold text-xl tracking-wider select-none text-accent-start"
         >
           <Terminal className="w-6 h-6 animate-pulse" />
-          <span>ANTONY<span className="text-gradient-accent ml-0.5">.dev</span></span>
+          <span>ANTO PRAVIN<span className="text-gradient-accent ml-0.5">.dev</span></span>
         </div>
 
         {/* Desktop Navigation */}
@@ -94,9 +93,8 @@ export default function Navbar({ setIsSettingsOpen }) {
               <li key={link.id} className="relative">
                 <button
                   onClick={() => handleLinkClick(link.id)}
-                  className={`text-sm font-medium tracking-wide uppercase px-3 py-2 transition-colors duration-300 relative cursor-pointer ${
-                    activeSection === link.id ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
-                  }`}
+                  className={`text-sm font-medium tracking-wide uppercase px-3 py-2 transition-colors duration-300 relative cursor-pointer ${activeSection === link.id ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
+                    }`}
                 >
                   {link.label}
                   {activeSection === link.id && (
@@ -110,7 +108,7 @@ export default function Navbar({ setIsSettingsOpen }) {
               </li>
             ))}
           </ul>
-          
+
           <div className="pl-4 border-l border-border-custom">
             <button
               onClick={() => setIsSettingsOpen(true)}
@@ -156,11 +154,10 @@ export default function Navbar({ setIsSettingsOpen }) {
                 <li key={link.id}>
                   <button
                     onClick={() => handleLinkClick(link.id)}
-                    className={`w-full text-left px-4 py-3 rounded-lg text-base font-semibold transition-all duration-200 flex items-center justify-between cursor-pointer ${
-                      activeSection === link.id 
-                        ? 'bg-accent-muted text-accent border-l-4 border-accent' 
+                    className={`w-full text-left px-4 py-3 rounded-lg text-base font-semibold transition-all duration-200 flex items-center justify-between cursor-pointer ${activeSection === link.id
+                        ? 'bg-accent-muted text-accent border-l-4 border-accent'
                         : 'text-text-secondary hover:bg-bg-tertiary hover:text-text-primary'
-                    }`}
+                      }`}
                   >
                     <span>{link.label}</span>
                   </button>
