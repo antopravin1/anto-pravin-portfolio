@@ -309,7 +309,7 @@ export default function Footer() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={scrollToTop}
-            className="fixed bottom-6 right-6 w-11 h-11 bg-bg-secondary hover:bg-bg-tertiary border border-border-custom rounded-full shadow-2xl flex items-center justify-center cursor-pointer z-40 group hover:border-accent hover:shadow-accent/10 transition-colors duration-300"
+            className="fixed bottom-22 right-6 w-11 h-11 bg-bg-secondary hover:bg-bg-tertiary border border-border-custom rounded-full shadow-2xl flex items-center justify-center cursor-pointer z-40 group hover:border-accent hover:shadow-accent/10 transition-colors duration-300"
             aria-label="Scroll to top"
           >
             {/* SVG Circle indicator */}
