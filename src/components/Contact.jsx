@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mail, Globe, Send, CheckCircle2, AlertCircle, Phone } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
@@ -8,6 +8,13 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const successTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (successTimerRef.current) clearTimeout(successTimerRef.current);
+    };
+  }, []);
 
   const validate = () => {
     const tempErrors = {};
@@ -51,36 +58,42 @@ export default function Contact() {
 
     setIsSubmitting(true);
     setErrors({});
+    if (successTimerRef.current) clearTimeout(successTimerRef.current);
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          // Get your free key from https://web3forms.com/ and replace this placeholder
-          access_key: "YOUR_ACCESS_KEY_HERE",
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message
-        })
+      const payload = new FormData();
+      payload.append('access_key', (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '').trim());
+      // payload.append('from_name', formData.name.trim()); // <-- intha oru line add pannunga
+      // payload.append('name', formData.name.trim());
+      // payload.append('email', formData.email.trim());
+      // payload.append('subject', `Portfolio Inquiry: ${formData.subject.trim()}`);
+      // payload.append('message', formData.message.trim());
+      payload.append('from_name', formData.name.trim());
+      payload.append('name', formData.name.trim());
+      payload.append('email', formData.email.trim());
+      payload.append('subject', `Portfolio Inquiry: ${formData.subject.trim()}`);
+      payload.append('Topic', formData.subject.trim()); // mail body-la subject-um kaatta
+      payload.append('message', formData.message.trim());
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: payload,
       });
 
-      const result = await response.json();
-      if (result.success) {
+      const data = await response.json();
+      if (response.ok && data.success) {
         setSubmitSuccess(true);
         setFormData({ name: '', email: '', subject: '', message: '' });
+        successTimerRef.current = setTimeout(() => setSubmitSuccess(false), 6000);
       } else {
-        setErrors({ submit: result.message || 'Something went wrong. Please try again.' });
+        setErrors({ submit: data.message || 'Something went wrong. Please try again.' });
       }
     } catch (error) {
-      setErrors({ submit: 'Failed to send message. Please check your network connection.' });
+      setErrors({
+        submit: 'Could not reach the mail server. Please check your connection or email antopravin1@gmail.com directly.',
+      });
     } finally {
       setIsSubmitting(false);
-      setTimeout(() => setSubmitSuccess(false), 6000);
     }
   };
 
@@ -176,8 +189,8 @@ export default function Contact() {
                       </h4>
                       <p
                         className={`text-sm sm:text-base font-bold truncate transition-colors duration-250 mt-0.5 ${item.accentText
-                            ? 'text-accent-start'
-                            : 'text-text-primary group-hover:text-accent-start'
+                          ? 'text-accent-start'
+                          : 'text-text-primary group-hover:text-accent-start'
                           }`}
                       >
                         {item.detail}

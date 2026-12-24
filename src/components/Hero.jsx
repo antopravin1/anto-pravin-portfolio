@@ -15,6 +15,7 @@ import {
 } from './BrandIcons';
 import { motion, useMotionValue, useTransform, useReducedMotion } from 'framer-motion';
 import profileImg from '../assets/profile.jpg';
+import resumePdf from '../assets/ANTONY PRAVIN KUMAR RESUME.pdf';
 
 export default function Hero({ isRevealed = true }) {
   const prefersReducedMotion = useReducedMotion();
@@ -138,6 +139,14 @@ export default function Hero({ isRevealed = true }) {
             >
               Get in Touch
             </button>
+            <a
+              href={resumePdf}
+              download="ANTONY_PRAVIN_KUMAR_RESUME.pdf"
+              className="px-5 py-3 bg-bg-secondary/90 hover:bg-accent-muted text-text-primary hover:text-accent-start border border-border-custom hover:border-accent-start/40 font-medium rounded-lg transition-all duration-300 hover:-translate-y-0.5 cursor-pointer flex items-center gap-2 group shadow-xs"
+            >
+              <Download className="w-4 h-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+              <span>Resume</span>
+            </a>
           </motion.div>
 
           {/* Social connections */}

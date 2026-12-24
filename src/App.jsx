@@ -11,6 +11,7 @@ import Footer from './components/Footer';
 import SettingsPanel from './components/SettingsPanel';
 import CustomCursor from './components/CustomCursor';
 import Preloader from './components/Preloader';
+import PortfolioAgent from './components/PortfolioAgent';
 
 // Utility helper to convert hex colors to rgb values
 function hexToRgb(hex) {
@@ -278,6 +279,8 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <PortfolioAgent isRevealed={isRevealed} />
 
       {/* Dynamic Settings Sidebar overlay Panel */}
       <SettingsPanel
