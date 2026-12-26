@@ -191,6 +191,23 @@ body {
   display: none;
 }
 
+/* Invert monochrome dark SVG icons only when portfolio is in dark mode */
+:root:not(.light) .dark-mode-invert {
+  filter: invert(1) brightness(1.1);
+}
+
+/* Project card theme-matched hover border, shadow & tech pill transitions */
+.project-tilt-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent) !important;
+  box-shadow: 0 20px 42px -14px var(--glow-color), 0 4px 12px -4px rgba(15, 23, 42, 0.06) !important;
+}
+
+.group:hover .project-pill {
+  background-color: var(--accent-muted);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
 /* ================================
    GLASSMORPHISM
 ================================ */

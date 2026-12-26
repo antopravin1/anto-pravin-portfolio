@@ -1,8 +1,131 @@
 import React, { useState } from 'react';
 import { ExternalLink, X, Cpu, Check } from 'lucide-react';
 import { Github } from './Icons';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'framer-motion';
 import { projectsData } from './projects/projectsData';
+
+function TiltProjectCard({ project, index, onSelect }) {
+  const ProjectIcon = project.icon;
+  const displayIndex = String(index + 1).padStart(2, '0');
+
+  // Snappy 60-120fps spring-driven 3D tilt (zero React re-renders on mousemove)
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { stiffness: 350, damping: 24, mass: 0.5 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+
+  const maxTilt = 10;
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-maxTilt, maxTilt]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [maxTilt, -maxTilt]);
+
+  // Smooth theme-matched smoky spotlight following cursor position (%)
+  const spotX = useSpring(useTransform(mouseX, [-0.5, 0.5], [0, 100]), { stiffness: 300, damping: 28 });
+  const spotY = useSpring(useTransform(mouseY, [-0.5, 0.5], [0, 100]), { stiffness: 300, damping: 28 });
+  const smokeGlow = useMotionTemplate`radial-gradient(150px circle at ${spotX}% ${spotY}%, color-mix(in srgb, var(--accent-end) 9%, transparent), color-mix(in srgb, var(--accent) 4%, transparent) 45%, transparent 72%)`;
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const normalizedX = (e.clientX - rect.left) / rect.width - 0.5;
+    const normalizedY = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(normalizedX);
+    mouseY.set(normalizedY);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 24, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.12 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="h-full"
+    >
+      <motion.div
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        onClick={() => onSelect(project)}
+        whileHover={{ y: -4, scale: 1.02 }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        style={{
+          rotateX,
+          rotateY,
+          transformPerspective: 900,
+          transformStyle: 'preserve-3d',
+        }}
+        className="group project-tilt-card luxury-card relative h-full rounded-2xl p-6 text-left flex flex-col justify-between cursor-pointer overflow-hidden will-change-transform transform-gpu transition-[box-shadow,border-color] duration-200 ease-out"
+      >
+        {/* Smooth Mouse-Following Smoke Glow */}
+        <motion.div
+          aria-hidden="true"
+          style={{ background: smokeGlow }}
+          className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out z-0"
+        />
+
+        {/* Top-Right Watermark Index Number (hidden at rest, reveals on hover) */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-3.5 right-5 font-display font-extrabold text-3xl tracking-tight text-slate-200/75 opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-out select-none z-0"
+        >
+          {displayIndex}
+        </span>
+
+        <div className="relative z-10">
+          {/* Top Row: Gradient Icon Box + Title & Category */}
+          <div className="flex items-start gap-3.5 pr-8">
+            <div
+              className={`w-11 h-11 rounded-xl bg-gradient-to-br ${project.gradient} text-white flex items-center justify-center shrink-0 shadow-sm shadow-blue-200/40 transition-all duration-200 ease-out will-change-transform group-hover:scale-105 group-hover:shadow-md group-hover:shadow-blue-300/60`}
+            >
+              <ProjectIcon className="w-5 h-5" />
+            </div>
+
+            <div className="min-w-0">
+              <h3 className="font-display font-bold text-base sm:text-lg text-text-primary leading-snug group-hover:text-accent-start transition-colors duration-200 line-clamp-2">
+                {project.title}
+              </h3>
+              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.16em] text-accent-start mt-1">
+                {project.category}
+              </span>
+            </div>
+          </div>
+
+          {/* Concise Description */}
+          <p className="text-text-secondary text-xs sm:text-[13px] leading-relaxed line-clamp-2 mt-4">
+            {project.desc}
+          </p>
+        </div>
+
+        {/* Bottom Divider & Tech Stack Pills */}
+        <div className="relative z-10 pt-4 mt-5 border-t border-border-custom/60 flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+            {project.tech.slice(0, 3).map((t, idx) => (
+              <span
+                key={idx}
+                className="project-pill px-2 py-0.5 text-[10.5px] font-medium text-text-secondary bg-bg-tertiary border border-border-custom/70 rounded-md transition-all duration-200 ease-out whitespace-nowrap"
+              >
+                {t}
+              </span>
+            ))}
+            {project.tech.length > 3 && (
+              <span className="project-pill px-2 py-0.5 text-[10.5px] font-medium text-text-secondary bg-bg-tertiary/80 border border-border-custom/60 rounded-md transition-all duration-200 ease-out whitespace-nowrap">
+                +{project.tech.length - 3}
+              </span>
+            )}
+          </div>
+
+          <ExternalLink className="w-3.5 h-3.5 text-text-secondary/50 group-hover:text-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 ease-out shrink-0" />
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 export default function Projects() {
   const [filter, setFilter] = useState('all');
@@ -69,88 +192,20 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Projects Grid */}
+        {/* Slim 3-Column Projects Grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
         >
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => {
-              const ProjectIcon = project.icon;
-              return (
-                <motion.div
-                  key={project.id}
-                  layout
-                  initial={{ opacity: 0, y: 28, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: false, amount: 0.12 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  whileHover={{ y: -6, scale: 1.01 }}
-                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                  onClick={() => setActiveProject(project)}
-                  className="group luxury-card rounded-2xl overflow-hidden text-left flex flex-col justify-between cursor-pointer"
-                >
-                  {/* Decorative Banner/Cover with custom Vector Icon representation */}
-                  <div className={`h-48 bg-gradient-to-br ${project.gradient} relative flex items-center justify-center p-6 transition-transform duration-500 overflow-hidden`}>
-                    {/* Animated background shape */}
-                    <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                    {/* Centered Graphic */}
-                    <motion.div
-                      whileHover={{ scale: 1.1, rotate: 5 }}
-                      className="p-5 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-white shadow-xl z-10"
-                    >
-                      <ProjectIcon className="w-10 h-10" />
-                    </motion.div>
-
-                    {/* Glowing effect inside Banner */}
-                    <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="p-6 flex flex-col flex-grow justify-between">
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-display font-extrabold text-xl text-text-primary group-hover:text-accent-start transition-colors duration-300">
-                          {project.title}
-                        </h3>
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-accent-muted text-accent border border-accent/20">
-                          {project.category}
-                        </span>
-                      </div>
-                      <p className="text-text-secondary text-sm leading-relaxed line-clamp-2">
-                        {project.desc}
-                      </p>
-                    </div>
-
-                    {/* Tech Stack Badges */}
-                    <div className="flex flex-wrap gap-2 mt-4">
-                      {project.tech.slice(0, 4).map((t, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-text-secondary bg-bg-tertiary border border-border-custom/80 rounded-md"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                      {project.tech.length > 4 && (
-                        <span className="px-2 py-0.5 text-[11px] font-semibold text-text-secondary bg-bg-tertiary/50 border border-dashed border-border-custom rounded-md">
-                          +{project.tech.length - 4} more
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Interactive Click Indicator */}
-                    <div className="flex items-center justify-between pt-4 mt-4 border-t border-border-custom/50">
-                      <span className="text-xs font-semibold text-accent-start group-hover:underline">
-                        View Details & Simulator
-                      </span>
-                      <ExternalLink className="w-3.5 h-3.5 text-text-secondary group-hover:text-accent-start transition-colors" />
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+            {filteredProjects.map((project, index) => (
+              <TiltProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                onSelect={setActiveProject}
+              />
+            ))}
           </AnimatePresence>
         </motion.div>
       </div>
