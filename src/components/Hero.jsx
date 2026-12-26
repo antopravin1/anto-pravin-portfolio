@@ -1,18 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Mail, ArrowRight, Download } from 'lucide-react';
 import { Github, Linkedin, Whatsapp } from './Icons';
-import {
-  VueIcon,
-  IonicIcon,
-  NodeIcon,
-  MongoIcon,
-  PythonIcon,
-  DjangoIcon,
-  JavaScriptIcon,
-  ExpressIcon,
-  FastApiIcon,
-  FigmaIcon
-} from './BrandIcons';
 import { motion, useMotionValue, useTransform, useReducedMotion } from 'framer-motion';
 import profileImg from '../assets/profile.jpg';
 import resumePdf from '../assets/ANTONY PRAVIN KUMAR RESUME.pdf';
@@ -196,19 +184,17 @@ export default function Hero({ isRevealed = true }) {
 
             {/* Floating Cloud Skill Badges */}
             {[
-              { name: 'Vue.js', icon: VueIcon, pos: 'top-[1%] left-[12%]', dur: 5.2, delay: 0, dx: 4, dy: -8 },
-              { name: 'Ionic Framework', icon: IonicIcon, pos: 'top-[-3%] left-[46%]', dur: 6.0, delay: 0.4, dx: -3, dy: -9 },
-              { name: 'Node.js', icon: NodeIcon, pos: 'top-[3%] right-[10%]', dur: 5.6, delay: 0.8, dx: -4, dy: -7 },
-              { name: 'Express.js', icon: ExpressIcon, pos: 'top-[27%] left-[-2%]', dur: 6.4, delay: 0.3, dx: 5, dy: -6 },
-              { name: 'MongoDB', icon: MongoIcon, pos: 'top-[27%] right-[-2%]', dur: 5.8, delay: 1.1, dx: -5, dy: -8 },
-              { name: 'Python', icon: PythonIcon, pos: 'bottom-[26%] left-[-2%]', dur: 6.2, delay: 0.6, dx: 4, dy: 7 },
-              { name: 'Django', icon: DjangoIcon, pos: 'bottom-[25%] right-[-2%]', dur: 5.4, delay: 1.4, dx: -4, dy: 8 },
-              { name: 'FastAPI', icon: FastApiIcon, pos: 'bottom-[2%] left-[12%]', dur: 6.6, delay: 0.9, dx: 3, dy: 7 },
-              { name: 'JavaScript', icon: JavaScriptIcon, pos: 'bottom-[-3%] left-[46%]', dur: 5.5, delay: 0.2, dx: -3, dy: 8 },
-              { name: 'Figma', icon: FigmaIcon, pos: 'bottom-[3%] right-[11%]', dur: 6.1, delay: 1.2, dx: -4, dy: 6 },
-            ].map((skill) => {
-              const Icon = skill.icon;
-              return (
+              { name: 'Vue.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg', pos: 'top-[1%] left-[12%]', dur: 5.2, delay: 0, dx: 4, dy: -8 },
+              { name: 'Ionic Framework', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ionic/ionic-original.svg', pos: 'top-[-3%] left-[46%]', dur: 6.0, delay: 0.4, dx: -3, dy: -9 },
+              { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', pos: 'top-[3%] right-[10%]', dur: 5.6, delay: 0.8, dx: -4, dy: -7 },
+              { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg', invertInDark: true, pos: 'top-[27%] left-[-2%]', dur: 6.4, delay: 0.3, dx: 5, dy: -6 },
+              { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg', pos: 'top-[27%] right-[-2%]', dur: 5.8, delay: 1.1, dx: -5, dy: -8 },
+              { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', pos: 'bottom-[26%] left-[-2%]', dur: 6.2, delay: 0.6, dx: 4, dy: 7 },
+              { name: 'Django', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg', invertInDark: true, pos: 'bottom-[25%] right-[-2%]', dur: 5.4, delay: 1.4, dx: -4, dy: 8 },
+              { name: 'FastAPI', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg', pos: 'bottom-[2%] left-[12%]', dur: 6.6, delay: 0.9, dx: 3, dy: 7 },
+              { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', pos: 'bottom-[-3%] left-[46%]', dur: 5.5, delay: 0.2, dx: -3, dy: 8 },
+              { name: 'Figma', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg', pos: 'bottom-[3%] right-[11%]', dur: 6.1, delay: 1.2, dx: -4, dy: 6 },
+            ].map((skill) => (
                 <motion.div
                   key={skill.name}
                   animate={{
@@ -228,14 +214,18 @@ export default function Hero({ isRevealed = true }) {
                     title={skill.name}
                     className="group/badge relative w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-bg-secondary/85 backdrop-blur-xl border border-border-custom/45 shadow-[0_2px_12px_rgba(0,0,0,0.06)] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:border-accent-start/60 hover:shadow-[0_6px_18px_rgba(0,0,0,0.1)] cursor-default"
                   >
-                    <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                    <img
+                      src={skill.icon}
+                      alt={skill.name}
+                      loading="lazy"
+                      className={`w-5 h-5 sm:w-6 sm:h-6 object-contain ${skill.invertInDark ? 'dark-mode-invert' : ''}`}
+                    />
                     <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-md bg-text-primary text-bg-primary text-[10px] font-bold whitespace-nowrap opacity-0 scale-90 group-hover/badge:opacity-100 group-hover/badge:scale-100 transition-all duration-200 shadow-md">
                       {skill.name}
                     </span>
                   </div>
                 </motion.div>
-              );
-            })}
+            ))}
 
             {/* Center Luxury Rounded-Square Profile Card with 3D Tilt */}
             <motion.div
